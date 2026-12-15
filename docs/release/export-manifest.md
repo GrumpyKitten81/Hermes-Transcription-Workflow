@@ -1,0 +1,273 @@
+# Release export manifest
+
+Stand: 2026-12-05. Die Positivliste beschreibt den aktuellen Quellstand der zweiten
+Umbauphase. Für den öffentlichen Export eine frische Historie verwenden; bestehende
+interne Git-Historie, private Betriebsnotizen, Aufnahmen und Laufzeitergebnisse werden
+nicht veröffentlicht. Ignore-Regeln allein sind kein Exportfilter.
+
+## Candidate source files
+
+- `.codex/skills/audio-transcription/SKILL.md`
+- `.codex/skills/audio-transcription/agents/openai.yaml`
+- `.env.example`
+- `.github/workflows/minimal.yml`
+- `.gitignore`
+- `AGENTS.md`
+- `LICENSE`
+- `README.md`
+- `THIRD_PARTY_NOTICES.md`
+- `docs/architecture.md`
+- `docs/release/cli-artifacts.md`
+- `docs/release/configuration-data-flows.md`
+- `docs/release/export-manifest.md`
+- `docs/release/license-inventory.md`
+- `docs/release/package-verification.md`
+- `docs/termux.md`
+- `integrations/hermes/audioanalysis-local/SKILL.md`
+- `poetry.lock`
+- `pyproject.toml`
+- `scripts/mac/setup_mlx_whisper_macos.sh`
+- `scripts/mac/setup_whisper_macos.sh`
+- `scripts/release/check_forbidden_strings.sh`
+- `scripts/release/check_pkg_termux.py`
+- `scripts/release/check_powershell.ps1`
+- `scripts/release/check_tracked_files.sh`
+- `scripts/release/gen_license_inventory.py`
+- `scripts/release/pkg_checks/build.py`
+- `scripts/release/pkg_checks/install.py`
+- `scripts/release/pkg_checks/smoke.py`
+- `scripts/release/run_local_ci.py`
+- `scripts/release/shell.py`
+- `scripts/termux/setup_termux.sh`
+- `scripts/termux/setup_whisper_termux.sh`
+- `scripts/ubuntu/setup_whisper_ubuntu.sh`
+- `scripts/win/setup_whisper_windows.ps1`
+- `src/audioanalysis/__init__.py`
+- `src/audioanalysis/adapters/__init__.py`
+- `src/audioanalysis/adapters/asr/__init__.py`
+- `src/audioanalysis/adapters/asr/chunking.py`
+- `src/audioanalysis/adapters/asr/language.py`
+- `src/audioanalysis/adapters/asr/mlx.py`
+- `src/audioanalysis/adapters/asr/speech_bounds.py`
+- `src/audioanalysis/adapters/asr/transcription.py`
+- `src/audioanalysis/adapters/asr/whisper_cpp.py`
+- `src/audioanalysis/adapters/llm/__init__.py`
+- `src/audioanalysis/adapters/llm/completion.py`
+- `src/audioanalysis/adapters/llm/context.py`
+- `src/audioanalysis/adapters/llm/preflight.py`
+- `src/audioanalysis/adapters/llm/readiness.py`
+- `src/audioanalysis/adapters/llm/routing.py`
+- `src/audioanalysis/adapters/scheduler.py`
+- `src/audioanalysis/adapters/storage/__init__.py`
+- `src/audioanalysis/adapters/storage/analysis.py`
+- `src/audioanalysis/adapters/storage/catalog.py`
+- `src/audioanalysis/adapters/storage/context.py`
+- `src/audioanalysis/adapters/storage/delivery.py`
+- `src/audioanalysis/adapters/storage/folders.py`
+- `src/audioanalysis/adapters/storage/identity.py`
+- `src/audioanalysis/adapters/storage/layout.py`
+- `src/audioanalysis/adapters/storage/metadata.py`
+- `src/audioanalysis/adapters/storage/migration.py`
+- `src/audioanalysis/adapters/storage/preprocessing.py`
+- `src/audioanalysis/adapters/storage/reorganize.py`
+- `src/audioanalysis/adapters/storage/requirements.py`
+- `src/audioanalysis/adapters/storage/review.py`
+- `src/audioanalysis/adapters/storage/sorting.py`
+- `src/audioanalysis/adapters/storage/tags.py`
+- `src/audioanalysis/adapters/storage/transcripts.py`
+- `src/audioanalysis/adapters/termux/__init__.py`
+- `src/audioanalysis/adapters/termux/analysis.py`
+- `src/audioanalysis/adapters/termux/backup.py`
+- `src/audioanalysis/adapters/termux/mailer.py`
+- `src/audioanalysis/adapters/termux/transport.py`
+- `src/audioanalysis/adapters/termux/upload.py`
+- `src/audioanalysis/application/__init__.py`
+- `src/audioanalysis/application/batch.py`
+- `src/audioanalysis/application/context.py`
+- `src/audioanalysis/application/correction.py`
+- `src/audioanalysis/application/delivery.py`
+- `src/audioanalysis/application/executor.py`
+- `src/audioanalysis/application/inbox.py`
+- `src/audioanalysis/application/jobs.py`
+- `src/audioanalysis/application/pipeline.py`
+- `src/audioanalysis/application/reporting.py`
+- `src/audioanalysis/application/resume.py`
+- `src/audioanalysis/application/tagging.py`
+- `src/audioanalysis/bootstrap.py`
+- `src/audioanalysis/cli/__init__.py`
+- `src/audioanalysis/cli/__main__.py`
+- `src/audioanalysis/cli/archive.py`
+- `src/audioanalysis/cli/delivery.py`
+- `src/audioanalysis/cli/inbox.py`
+- `src/audioanalysis/cli/index.py`
+- `src/audioanalysis/cli/jobs.py`
+- `src/audioanalysis/cli/reorganize.py`
+- `src/audioanalysis/cli/run.py`
+- `src/audioanalysis/cli/schedule.py`
+- `src/audioanalysis/cli/sort.py`
+- `src/audioanalysis/cli/transcribe.py`
+- `src/audioanalysis/cli/worker.py`
+- `src/audioanalysis/config/__init__.py`
+- `src/audioanalysis/config/analysis.py`
+- `src/audioanalysis/config/asr.py`
+- `src/audioanalysis/config/contexts.py`
+- `src/audioanalysis/config/environment.py`
+- `src/audioanalysis/config/profiles.py`
+- `src/audioanalysis/config/reports.py`
+- `src/audioanalysis/config/requirements.py`
+- `src/audioanalysis/config/resources.py`
+- `src/audioanalysis/config/routing.py`
+- `src/audioanalysis/config/tagging.py`
+- `src/audioanalysis/config/taxonomy.py`
+- `src/audioanalysis/config/workflow.py`
+- `src/audioanalysis/core/__init__.py`
+- `src/audioanalysis/core/audio.py`
+- `src/audioanalysis/core/chunking.py`
+- `src/audioanalysis/core/contexts.py`
+- `src/audioanalysis/core/detected_language.py`
+- `src/audioanalysis/core/diagnostics.py`
+- `src/audioanalysis/core/errors.py`
+- `src/audioanalysis/core/identifiers.py`
+- `src/audioanalysis/core/language.py`
+- `src/audioanalysis/core/llm.py`
+- `src/audioanalysis/core/llm_options.py`
+- `src/audioanalysis/core/models.py`
+- `src/audioanalysis/core/ports.py`
+- `src/audioanalysis/core/prompting.py`
+- `src/audioanalysis/core/recording.py`
+- `src/audioanalysis/core/reports.py`
+- `src/audioanalysis/core/requirement_budget.py`
+- `src/audioanalysis/core/requirements.py`
+- `src/audioanalysis/core/responses.py`
+- `src/audioanalysis/core/settings.py`
+- `src/audioanalysis/core/settings_flags.py`
+- `src/audioanalysis/core/taxonomy.py`
+- `src/audioanalysis/core/telemetry.py`
+- `src/audioanalysis/core/transcript.py`
+- `src/audioanalysis/infrastructure/__init__.py`
+- `src/audioanalysis/infrastructure/audio_cache.py`
+- `src/audioanalysis/infrastructure/ffmpeg.py`
+- `src/audioanalysis/infrastructure/http.py`
+- `src/audioanalysis/infrastructure/inputs.py`
+- `src/audioanalysis/infrastructure/model_locks.py`
+- `src/audioanalysis/infrastructure/processes.py`
+- `src/audioanalysis/infrastructure/state.py`
+- `src/audioanalysis/processing/__init__.py`
+- `src/audioanalysis/processing/analysis.py`
+- `src/audioanalysis/processing/context_classification.py`
+- `src/audioanalysis/processing/correction.py`
+- `src/audioanalysis/processing/correction_prompts.py`
+- `src/audioanalysis/processing/correction_quality.py`
+- `src/audioanalysis/processing/correction_retry.py`
+- `src/audioanalysis/processing/folders.py`
+- `src/audioanalysis/processing/json_response.py`
+- `src/audioanalysis/processing/labeling.py`
+- `src/audioanalysis/processing/preprocessing.py`
+- `src/audioanalysis/processing/prompts.py`
+- `src/audioanalysis/processing/quality.py`
+- `src/audioanalysis/processing/reports.py`
+- `src/audioanalysis/processing/requirements.py`
+- `src/audioanalysis/processing/review.py`
+- `src/audioanalysis/processing/segments.py`
+- `src/audioanalysis/processing/tagging.py`
+- `src/audioanalysis/prompts/Summary.md`
+- `src/audioanalysis/prompts/analysis.json`
+- `src/audioanalysis/prompts/contexts.json`
+- `src/audioanalysis/prompts/folder_taxonomy.example.json`
+- `src/audioanalysis/prompts/folder_taxonomy.json`
+- `src/audioanalysis/prompts/reports.json`
+- `src/audioanalysis/prompts/requirements.example.json`
+- `src/audioanalysis/prompts/requirements.json`
+- `src/audioanalysis/prompts/run_profile.json`
+- `src/audioanalysis/prompts/run_profile_lm_link_multi.json`
+- `src/audioanalysis/prompts/run_profile_mac_mlx.json`
+- `src/audioanalysis/prompts/run_profile_mac_ornith.json`
+- `src/audioanalysis/prompts/run_profile_strata.json`
+- `src/audioanalysis/prompts/tagging.example.json`
+- `src/audioanalysis/prompts/tagging.json`
+- `tests/__init__.py`
+- `tests/adapters/__init__.py`
+- `tests/adapters/test_archive_compatibility.py`
+- `tests/adapters/test_catalog.py`
+- `tests/adapters/test_completion.py`
+- `tests/adapters/test_delivery.py`
+- `tests/adapters/test_language.py`
+- `tests/adapters/test_layout.py`
+- `tests/adapters/test_mailer.py`
+- `tests/adapters/test_mlx.py`
+- `tests/adapters/test_provider_preflight.py`
+- `tests/adapters/test_termux_analysis.py`
+- `tests/adapters/test_termux_backup.py`
+- `tests/adapters/test_termux_upload.py`
+- `tests/adapters/test_transcription.py`
+- `tests/adapters/test_whisper_cpp.py`
+- `tests/application/__init__.py`
+- `tests/application/test_batch.py`
+- `tests/application/test_entrypoints.py`
+- `tests/application/test_executor.py`
+- `tests/application/test_inbox_scheduler.py`
+- `tests/application/test_jobs.py`
+- `tests/application/test_pipeline_language.py`
+- `tests/application/test_pipeline_steps.py`
+- `tests/application/test_reporting.py`
+- `tests/application/test_resume.py`
+- `tests/architecture/__init__.py`
+- `tests/architecture/test_dependencies.py`
+- `tests/cli/__init__.py`
+- `tests/cli/test_contract.py`
+- `tests/config/__init__.py`
+- `tests/config/test_analysis.py`
+- `tests/config/test_invocation_settings.py`
+- `tests/config/test_profiles.py`
+- `tests/config/test_public_configuration.py`
+- `tests/config/test_requirements.py`
+- `tests/config/test_taxonomy.py`
+- `tests/conftest.py`
+- `tests/core/__init__.py`
+- `tests/core/test_chunk_sizing.py`
+- `tests/fixtures/ubuntu_setup_command.sh`
+- `tests/infrastructure/__init__.py`
+- `tests/infrastructure/test_http.py`
+- `tests/infrastructure/test_model_locks.py`
+- `tests/processing/__init__.py`
+- `tests/processing/test_analysis.py`
+- `tests/processing/test_correction.py`
+- `tests/processing/test_correction_review.py`
+- `tests/processing/test_folders.py`
+- `tests/processing/test_labeling.py`
+- `tests/processing/test_preprocessing.py`
+- `tests/processing/test_quality.py`
+- `tests/processing/test_reports.py`
+- `tests/processing/test_tagging.py`
+- `tests/release/__init__.py`
+- `tests/release/test_hermes_skill.py`
+- `tests/release/test_release_forbidden_strings.py`
+- `tests/release/test_local_ci.py`
+- `tests/release/test_release_tools.py`
+- `tests/release/test_ubuntu_setup_script.py`
+- `docs/evaluations.md`
+- `src/audioanalysis/application/evaluations/__init__.py`
+- `src/audioanalysis/application/evaluations/builtins.py`
+- `src/audioanalysis/application/evaluations/catalog.py`
+- `src/audioanalysis/application/evaluations/prompts.py`
+- `src/audioanalysis/application/evaluations/runner.py`
+- `src/audioanalysis/config/evaluations.py`
+- `src/audioanalysis/core/evaluations.py`
+- `tests/application/test_evaluations.py`
+
+## Tracked but excluded from export
+
+- `.vscode/settings.json` — lokale Editor-/Deploymentkonfiguration.
+
+## Release boundaries
+
+Das Python-Paket enthält die gemeinsame CLI, Ressourcen und unterstützten Backends.
+`scripts/` enthält nur externe Einrichtung und Entwicklungs-/Releaseprüfungen.
+Tests arbeiten mit synthetischen Daten. Hermes nutzt den installierten Jobdienst.
+Interne Pläne und persönliche Betriebsanleitungen liegen unter ignoriertem `.private/`;
+sie dürfen nicht exportiert werden. Entfernte Experimente und alte Einstiegspunkte
+werden nicht ausgeliefert; bestehende Ergebnisarchive und Uploadzustände bleiben lesbar.
+
+Vor Veröffentlichung Quelle, Rechte, neue Historie, Metadaten und Anhänge am endgültigen
+Kandidaten prüfen. Ein sauberer Quellbaum und synthetische Tests ersetzen keine reale
+Geräte-/Modellabnahme. Prüfverfahren: `docs/release/package-verification.md`.

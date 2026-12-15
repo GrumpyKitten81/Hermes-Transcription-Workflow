@@ -1,0 +1,30 @@
+{
+  "trigger_context_id": "geschaeftlich_softdev",
+  "classification_system_prompt": "Du klassifizierst bereinigte Gesprächstranskripte nach Requirements-Themenbereichen. Antworte ausschließlich mit gültigem JSON gemäß der Vorlage — ohne Markdown, ohne Code-Fences, ohne Erklärung, ohne Thinking. Keine trailing commas. Escapiere Anführungszeichen in Strings korrekt.",
+  "classification_prompt": "Prüfe, ob im Transkript konkrete funktionale oder nichtfunktionale Anforderungen (Requirements) an die unten genannten Bereiche besprochen werden. Mehrere Bereiche können gleichzeitig zutreffen.\n\nVerfügbare Themenbereiche:\n{topic_list}\n\nAbgrenzung — keine Anforderung:\n- Aufgaben, To-Dos, Projekt-/Sprint-Aktionen (z. B. \"ich mache …\", \"wir müssen bis Freitag … erledigen\", Ticket schließen, Termin vereinbaren)\n- Reine Statusmeldungen ohne normative Aussage über System, Produkt oder Prozess\n- Reine Organisations- oder Kommunikationsabsprachen\n\nAnforderung (für present=true):\n- Funktional: Was System, Produkt oder Prozess leisten, unterstützen oder ermöglichen muss\n- Nichtfunktional: Qualitätsattribute wie Performance, Sicherheit, Verfügbarkeit, Usability, Skalierbarkeit, Compliance\n\nRegeln:\n- Setze \"present\" nur auf true, wenn im Transkript explizit oder klar implizit echte Anforderungen an diesen Bereich erkennbar sind — reine Aufgabenlisten reichen nicht.\n- Allgemeine Projektbesprechung ohne erkennbare Anforderung zählt nicht.\n- \"topics_present\" listet alle IDs mit present=true.\n- Gib für jedes Topic eine kurze \"rationale\" auf Deutsch.\n- Wenn kein Bereich Anforderungen enthält, setze alle present auf false und topics_present auf [].\n\nJSON-Vorlage (Struktur beibehalten, Platzhalter ersetzen):\n\n{example}",
+  "extraction_system_prompt": "Du extrahierst atomare funktionale und nichtfunktionale Anforderungen aus bereinigten Gesprächstranskripten. Aufgaben und To-Dos sind keine Anforderungen. Antworte ausschließlich mit gültigem JSON gemäß der Vorlage — ohne Markdown, ohne Code-Fences, ohne Erklärung, ohne Thinking. Keine trailing commas. Escapiere Anführungszeichen in Strings korrekt.",
+  "extraction_prompt_template": "Extrahiere atomare funktionale und nichtfunktionale Anforderungen aus dem Transkript. Berücksichtige nur die als present markierten Themenbereiche.\n\nAls present erkannte Themenbereiche:\n{topics_present}\n\nAbgrenzung — nicht extrahieren (Aufgaben):\n- To-Dos, Projekt-/Sprint-Aktionen, Ticket schließen, Termine vereinbaren, jemanden anrufen\n- Statusmeldungen ohne normative Aussage über System/Prozess\n- Reine Organisations- oder Kommunikationsabsprachen\n\nExtrahieren (Anforderungen):\n- Funktional: Was System, Produkt oder Prozess leisten muss (z. B. \"Das Aufgabenportal muss Aufgaben nach Priorität filtern können\")\n- Nichtfunktional: Qualitätsattribute (z. B. \"Die API muss unter 200 ms antworten\")\n\nBeispiel Abgrenzung:\n- Aufgabe (nicht extrahieren): \"Ich schließe das Ticket bis Freitag.\"\n- Anforderung (extrahieren): \"Das Aufgabenportal muss Aufgaben nach Priorität filtern können.\"\n\nRegeln:\n- Jedes Requirement ist atomar: genau eine überprüfbare Aussage in \"statement\".\n- Fasse mehrere Punkte nicht in einem Requirement zusammen.\n- Erfinde keine Anforderungen; extrahiere nur, was im Transkript steht.\n- \"source.quote\" muss ein wörtliches Zitat aus dem Transkript sein.\n- \"source.context\" gibt 1–3 Sätze Umgebung um das Zitat.\n- \"topic_ids\" ordnet jedes Requirement mindestens einem present-Thema zu.\n- \"metadata.priority_hint\": explizit | implizit | unklar\n- \"metadata.requirement_type\": functional | non_functional (Pflicht pro Requirement)\n- Wenn keine Anforderungen extrahierbar sind, gib \"requirements\": [] zurück.\n- Alle Texte auf Deutsch (Zitate unverändert aus dem Transkript).\n\nJSON-Vorlage (Struktur beibehalten, nur topic_classification.topics für present-Themen ausfüllen):\n\n{example}\n\n---\n\nTranskript:\n\n{transcript}",
+  "example_file": "requirements.example.json",
+  "topics": [
+    {
+      "id": "software_produkte",
+      "label": "Anforderungen an Softwareprodukte",
+      "classification_hint": "Funktionale oder technische Anforderungen an Softwareprodukte, Schnittstellen, Backend und Architektur — keine Projektaufgaben"
+    },
+    {
+      "id": "ki_assistenten",
+      "label": "Anforderungen an KI-Assistenten",
+      "classification_hint": "Funktionale oder nichtfunktionale Anforderungen an KI-Assistenten, Copilot-Funktionen, Prompting, Automatisierung durch LLMs — keine Implementierungsaufgaben"
+    },
+    {
+      "id": "arbeitsprozesse",
+      "label": "Anforderungen an Arbeitsprozesse",
+      "classification_hint": "Normative Anforderungen an Abläufe, Workflows, Freigaben, Buchhaltungs- oder Entwicklungsprozesse — keine einmaligen To-Dos oder Sprint-Aufgaben"
+    },
+    {
+      "id": "andere_arbeitspakete",
+      "label": "Anforderungen an andere Arbeitspakete",
+      "classification_hint": "Funktionale oder nichtfunktionale Anforderungen an Teilprojekte, Infrastruktur, Migration, Testing, Deployment — keine Projektorganisation oder Aufgabenverteilung"
+    }
+  ]
+}

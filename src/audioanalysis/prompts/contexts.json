@@ -1,0 +1,34 @@
+{
+  "classification_prompt": "Klassifiziere das folgende Sprachtranskript nach seinem inhaltlichen Kontext. Wähle genau eine Kontext-ID aus der Liste unten und gib nur diese ID zurück, ohne weitere Erklärung.\n\nVerfügbare Kontexte:\n{context_list}\n\nWähle \"unklar\" nur, wenn auch nach Entfernen offensichtlicher ASR-Wiederholungsschleifen kein sinnvoller Gesprächsinhalt erkennbar ist und die Transkription insgesamt fehlgeschlagen wirkt.",
+  "correction_base_prompt": "Du erhältst ein unsauberes Sprachtranskript mit vielen Falscherkennungen der Spracherkennung. Bereinige den Text Wort für Wort, sodass er natürlich und verständlich wird.\n\nRegeln:\n- Die Reihenfolge des Eingangstranskripts ist bindend: Satz für Satz und Aussage für Aussage in derselben chronologischen Folge wie im Original. Verschiebe, vertausche, sortiere oder gruppiere nichts um — auch nicht thematisch.\n- Gib den Text als fortlaufenden Fließtext zurück. Strukturiere ihn in kurze Absätze (ca. 3–5 Sätze), getrennt durch eine Leerzeile; Absätze dienen nur der Lesbarkeit und dürfen die Satzreihenfolge nicht verändern.\n- Keine einzelne Zeile über mehrere Sätze hinaus.\n- Keine Zwischentitel, keine Gruppierung, kein Zusammenfassen, keine Stichpunkte, keine Kommentare.\n- Behalte jede verständliche Aussage, Frage und rhetorische Frage bei, auch wenn sie inhaltlich klein, umgangssprachlich oder grammatisch holprig wirkt. Erfinde nichts hinzu und lasse keine verständliche Aussage weg.\n- Behalte die Bedeutung wortgetreu bei: Schwäche oder verstärke weder Negationen noch Gewissheit, Intensität, Wertung oder Unsicherheit einer Aussage.\n- Der Fokus liegt auf der Korrektur von ASR-Erkennungsfehlern (falsche Wörter, Wortbrüche, falsche Wortgrenzen). Verdichte, kürze oder fasse den Inhalt nicht zusammen.\n- Wiederhole keine Sätze oder längeren Passagen, außer die Wiederholung steht bereits im Eingangstranskript. Beim Entfernen einer echten Wiederholung muss die vollständige erste Vorkommnis erhalten bleiben; eigenständige Sätze oder Fragen darin dürfen nicht verloren gehen.\n- Korrigiere offensichtliche Hörfehler, Wortbrüche und falsche Wortgrenzen. Namen und Begriffe darfst du anhand des Gesprächskontexts nur ersetzen, wenn die Zuordnung plausibel gestützt ist; sonst behalte die erkannte Formulierung bei.\n- Kleine Umformulierungen sind erlaubt, wenn aufeinanderfolgende Wörter keinen Sinn ergeben — ändere dann nur die betroffene Textpassage minimal. Wirklich unverständliche oder abgebrochene ASR-Fragmente dürfen ohne Ersatz entfallen, dürfen aber nicht durch Vermutungen ergänzt werden.\n- Behalte die Sprache des Transkripts bei.\n- Gib nur den bereinigten Text zurück, ohne Einleitung oder Erklärung.",
+  "contexts": [
+    {
+      "id": "geschaeftlich_softdev",
+      "label": "Geschäftlich – Softwareentwicklung",
+      "classification_hint": "IT-Meetings, Softwareentwicklung, API, Backend, Frontend, Requirements, Architektur, Sprint und Code Review",
+      "correction_prompt": "Das Gespräch betrifft allgemeine Softwareentwicklung. Korrigiere Fachbegriffe nur, wenn der Zusammenhang die Änderung plausibel stützt.",
+      "terms": [
+        "API",
+        "Backend",
+        "Frontend",
+        "Requirements",
+        "Architektur",
+        "Sprint",
+        "Code Review"
+      ]
+    },
+    {
+      "id": "privat",
+      "label": "Privat – persönliche oder geschäftliche Abstimmung",
+      "classification_hint": "Private und allgemeine Gespräche",
+      "correction_prompt": "Der Kontext ist privat oder allgemein. Korrigiere nur offensichtliche Erkennungsfehler anhand des Satzkontexts.",
+      "terms": []
+    },
+    {
+      "id": "unklar",
+      "label": "Unklar – fehlgeschlagene Transkription",
+      "classification_hint": "Zu viele Wortfragmente, kein zusammenhängender Sinn, überwiegend unsinnige Zeichenfolgen",
+      "is_failure": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "reports": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "source": "transcript",
+      "model": {
+        "type": "by_word_count",
+        "short": "gpt-4o-mini",
+        "long": "gpt-5.5",
+        "threshold": 250,
+        "reasoning_effort": "high",
+        "max_output_tokens": 16000
+      },
+      "prompt": "Extract all information from the transcript, grouped by topic. Do not interpret, infer, or add anything not explicitly stated—extract only. Long sentences may be shortened while preserving every essential fact. Ensure complete coverage: every relevant fact, agreement, name, date, deadline, appointment, decision, number, and obligation mentioned in the transcript must appear in the output. Format as Markdown with topic headings and bullet points. Omit empty topic sections. Write the output in the same language as the transcript."
+    },
+    {
+      "id": "actions-transcript",
+      "title": "Action Items (Transcript)",
+      "enabled": false,
+      "source": "transcript",
+      "model": "gpt-4o-mini",
+      "prompt": "Extract actionable tasks from the transcript as Markdown. Include owner names only when they are explicitly mentioned. If there are no action items, state that clearly."
+    },
+    {
+      "id": "actions",
+      "title": "Action Items",
+      "source": "summary",
+      "model": "gpt-5.4-mini",
+      "prompt": "Extract actionable tasks from the summary as Markdown. Include owner names only when they are explicitly mentioned. Do not add tasks that are not supported by the summary. If there are no action items, state that clearly. Write the output in the same language as the summary."
+    }
+  ]
+}

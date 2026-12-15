@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audio Transcription"
+  short_description: "Run AudioAnalysis transcription workflows"
+  default_prompt: "Use $audio-transcription to transcribe an audio recording with this project."

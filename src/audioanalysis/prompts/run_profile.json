@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "provider": "lm_studio",
+  "asr": {
+    "engine": "whisper_cpp",
+    "beam_size": 5
+  },
+  "models": {
+    "local_gemma": {
+      "model": "google/gemma-4-26b-a4b-qat",
+      "base_url": "http://127.0.0.1:12400/v1",
+      "min_context_length": 125000,
+      "max_tokens": "auto",
+      "reasoning_effort": "none",
+      "timeout_seconds": 3600,
+      "device": "local"
+    },
+    "remote_qwen": {
+      "model": "qwen/qwen3.8-27b",
+      "base_url": "http://127.0.0.1:12400/v1",
+      "min_context_length": 131072,
+      "max_tokens": 50000,
+      "reasoning_effort": "none",
+      "timeout_seconds": 1800,
+      "device": "lm_link",
+      "chunk_overrides": {
+        "correction_output_fraction": 0.2
+      }
+    }
+  },
+  "steps": {
+    "classify_context": "local_gemma",
+    "infer_label": "local_gemma",
+    "correct_transcript": "local_gemma",
+    "analyze_transcript": "local_gemma",
+    "classify_requirement_topics": "local_gemma",
+    "extract_requirements": "local_gemma",
+    "classify_transcript_folders": "local_gemma",
+    "repair_llm_json": "local_gemma",
+    "tag_transcript": "local_gemma"
+  }
+}

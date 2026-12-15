@@ -1,0 +1,21 @@
+{
+  "folder_classification": {
+    "labels": [
+      {
+        "id": "team_daily",
+        "confidence": 0.82,
+        "rationale": "Kurzes Daily-Standup mit Status-Runde und Blockern"
+      },
+      {
+        "id": "team_refinement",
+        "confidence": 0.15,
+        "rationale": "Nur am Rande Backlog erwähnt"
+      },
+      {
+        "id": "unbekannt",
+        "confidence": 0.06,
+        "rationale": "Nur wenn kein anderes Label plausibel ist"
+      }
+    ]
+  }
+}

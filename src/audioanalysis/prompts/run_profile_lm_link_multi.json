@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "description": "LM Link multi-model profile: Gemma (correction), Hermes (light JSON steps), Qwen Splash (analysis/requirements).",
+  "provider": "lm_studio",
+  "asr": {
+    "engine": "whisper_cpp",
+    "model": "C:\\Local\\_Tools\\whisper.cpp\\models\\ggml-large-v3-turbo.bin",
+    "beam_size": 5
+  },
+  "models": {
+    "remote_gemma": {
+      "model": "google/gemma-4-26b-a4b-qat",
+      "base_url": "http://127.0.0.1:1234/v1",
+      "min_context_length": 125000,
+      "max_tokens": "auto",
+      "reasoning_effort": "none",
+      "timeout_seconds": 3600,
+      "device": "lm_link"
+    },
+    "local_hermes": {
+      "model": "hermes-3-llama-3.1-8b",
+      "base_url": "http://127.0.0.1:1234/v1",
+      "min_context_length": 65536,
+      "max_tokens": 8192,
+      "reasoning_effort": "none",
+      "timeout_seconds": 600,
+      "device": "local"
+    },
+    "remote_qwen": {
+      "model": "qwen3.8-27b-splash",
+      "base_url": "http://127.0.0.1:1234/v1",
+      "min_context_length": 125000,
+      "max_tokens": 50000,
+      "reasoning_effort": "none",
+      "timeout_seconds": 1800,
+      "device": "lm_link",
+      "chunk_overrides": {
+        "analysis_output_fraction": 0.25,
+        "requirements_output_fraction": 0.2
+      }
+    }
+  },
+  "steps": {
+    "classify_context": "local_hermes",
+    "infer_label": "local_hermes",
+    "correct_transcript": "remote_gemma",
+    "analyze_transcript": "remote_qwen",
+    "classify_requirement_topics": "local_hermes",
+    "extract_requirements": "remote_qwen",
+    "classify_transcript_folders": "local_hermes",
+    "repair_llm_json": "local_hermes",
+    "tag_transcript": "local_hermes"
+  }
+}

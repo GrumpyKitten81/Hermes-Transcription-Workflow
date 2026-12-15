@@ -1,0 +1,43 @@
+{
+  "topic_classification": {
+    "topics_present": [
+      "software_produkte"
+    ],
+    "topics": [
+      {
+        "id": "software_produkte",
+        "label": "Anforderungen an Softwareprodukte",
+        "present": true,
+        "rationale": "Kurze Begründung aus dem Transkript, warum dieser Bereich erkennbar ist"
+      },
+      {
+        "id": "ki_assistenten",
+        "label": "Anforderungen an KI-Assistenten",
+        "present": false,
+        "rationale": "Kein erkennbarer Bezug zu KI-Assistenten"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "req-001",
+      "statement": "Das Aufgabenportal muss Aufgaben nach Priorität filtern können.",
+      "topic_ids": [
+        "software_produkte"
+      ],
+      "source": {
+        "quote": "Das Aufgabenportal muss Aufgaben nach Priorität filtern können.",
+        "context": "Ein bis drei Sätze Umgebung um das Zitat herum"
+      },
+      "metadata": {
+        "product_mentions": [
+          "Aufgabenportal"
+        ],
+        "process_mentions": [],
+        "priority_hint": "explizit",
+        "requirement_type": "functional",
+        "speaker_hint": "optional"
+      }
+    }
+  ]
+}

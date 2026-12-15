@@ -1,0 +1,28 @@
+{
+  "tags": {
+    "title": "Projekt-Alpha: Aufgabenportal und Release",
+    "summary": "Person A bespricht das Aufgabenportal und das Team-Dashboard. Das Release wird um eine Woche verschoben.",
+    "keywords": [
+      "projekt-alpha",
+      "aufgabenportal",
+      "team-dashboard",
+      "release"
+    ],
+    "persons": [
+      "Person A"
+    ],
+    "projects": [
+      "Projekt-Alpha"
+    ],
+    "systems": [
+      "Aufgabenportal",
+      "Team-Dashboard"
+    ],
+    "decisions": [
+      "Das Release wird um eine Woche verschoben."
+    ],
+    "action_items": [
+      "Person A aktualisiert das Team-Dashboard."
+    ]
+  }
+}

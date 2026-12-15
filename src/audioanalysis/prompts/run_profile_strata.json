@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "description": "Strata local Qwen3.8-Flash-Next (all pipeline steps on one OpenAI-compatible endpoint).",
+  "provider": "lm_studio",
+  "asr": {
+    "engine": "whisper_cpp",
+    "beam_size": 5
+  },
+  "models": {
+    "local_strata": {
+      "model": "qwen3.8-flash-next-iq3_s",
+      "base_url": "http://127.0.0.1:8080/v1",
+      "min_context_length": 131072,
+      "max_tokens": "auto",
+      "reasoning_effort": "none",
+      "timeout_seconds": 7200,
+      "device": "strata"
+    }
+  },
+  "steps": {
+    "classify_context": "local_strata",
+    "infer_label": "local_strata",
+    "correct_transcript": "local_strata",
+    "analyze_transcript": "local_strata",
+    "classify_requirement_topics": "local_strata",
+    "extract_requirements": "local_strata",
+    "classify_transcript_folders": "local_strata",
+    "repair_llm_json": "local_strata",
+    "tag_transcript": "local_strata"
+  }
+}

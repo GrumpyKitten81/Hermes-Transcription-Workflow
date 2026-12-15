@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "classification_system_prompt": "Du ordnest bereinigte Gesprächstranskripte Zielordnern relativ zur konfigurierten Ablagewurzel zu. Antworte ausschließlich mit gültigem JSON gemäß der Vorlage, ohne Erklärung.",
+  "classification_prompt": "Ordne das Transkript einem oder mehreren Zielordnern relativ zur konfigurierten Ablagewurzel zu.\n\nVerfügbare Labels:\n{label_list}\n\nGib für jedes Label confidence zwischen 0.0 und 1.0 und eine kurze rationale auf Deutsch an. Verwende nur die angegebenen IDs. Setze unbekannt nur hoch, wenn kein spezifisches Label plausibel ist.\n\nJSON-Vorlage:\n{example}",
+  "example_file": "folder_taxonomy.example.json",
+  "min_primary_confidence": 0.65,
+  "min_candidate_confidence": 0.35,
+  "unknown_label_id": "unbekannt",
+  "categories": [
+    {
+      "id": "projekte",
+      "label": "Projekte",
+      "description": "Projekte",
+      "labels": [
+        {
+          "id": "projekt_alpha",
+          "label": "Projekt Alpha",
+          "description": "Gespräche zu Projekt Alpha",
+          "folder": "Projekte/Projekt-Alpha"
+        },
+        {
+          "id": "projekt_beta",
+          "label": "Projekt Beta",
+          "description": "Gespräche zu Projekt Beta",
+          "folder": "Projekte/Projekt-Beta"
+        }
+      ]
+    },
+    {
+      "id": "meetings",
+      "label": "Meetings",
+      "description": "Meetings",
+      "labels": [
+        {
+          "id": "team_daily",
+          "label": "Team Daily",
+          "description": "Tägliche Teamabstimmung",
+          "folder": "Meetings/Daily"
+        },
+        {
+          "id": "team_refinement",
+          "label": "Team Refinement",
+          "description": "Verfeinerung des Backlogs",
+          "folder": "Meetings/Refinement"
+        },
+        {
+          "id": "team_planung",
+          "label": "Team Planung",
+          "description": "Planung im Team",
+          "folder": "Meetings/Planung"
+        }
+      ]
+    },
+    {
+      "id": "privat",
+      "label": "Privat",
+      "description": "Privat",
+      "labels": [
+        {
+          "id": "privat_allgemein",
+          "label": "Privat allgemein",
+          "description": "Private Gespräche",
+          "folder": "Privat/Allgemein"
+        }
+      ]
+    }
+  ],
+  "unknown": {
+    "id": "unbekannt",
+    "label": "Unbekannt",
+    "description": "Kein passender Zielordner",
+    "folder": "_unbekannt"
+  }
+}
