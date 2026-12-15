@@ -269,5 +269,5 @@ def test_ensure_openai_compatible_ready_for_config_rejects_missing_model(monkeyp
         lambda **kwargs: [{"id": "other-model"}],
     )
 
-    with pytest.raises(preflight_module.LocalModelError, match="nicht in /models"):
+    with pytest.raises(preflight_module.LocalModelError, match="not found in /models"):
         ensure_openai_compatible_ready_for_config(config, settings=capture_settings())

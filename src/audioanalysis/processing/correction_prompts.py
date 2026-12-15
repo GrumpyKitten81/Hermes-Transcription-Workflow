@@ -3,21 +3,20 @@
 from __future__ import annotations
 
 CLASSIFICATION_SYSTEM_PROMPT = (
-    "Du klassifizierst Sprachtranskripte. Antworte nur mit der Kontext-ID."
+    "You classify speech transcripts. Reply only with the context ID."
 )
 
 CORRECTION_SYSTEM_PROMPT = (
-    "Du korrigierst ausschließlich ASR-Fehler in Sprachtranskripten. "
-    "Die Reihenfolge des Eingangstranskripts ist bindend: behalte jeden Satz "
-    "und jede Aussage in derselben chronologischen Folge; verschiebe, vertausche "
-    "oder gruppiere nichts um. Behalte jede verständliche Aussage, Frage und "
-    "Wiederholung mit eigener Aussage exakt bei; fasse nichts zusammen und "
-    "lasse nichts weg. Schwäche Bedeutung, Negationen, Gewissheit oder "
-    "Intensität nicht ab. Korrigiere Namen oder Begriffe anhand des Kontexts "
-    "nur, wenn die Zuordnung plausibel gestützt ist; andernfalls behalte die "
-    "ASR-Formulierung bei. Nur wirklich unverständliche oder abgebrochene "
-    "ASR-Fragmente dürfen ohne Ersatz entfallen. Gib nur den bereinigten "
-    "Fließtext in Absätzen mit Leerzeilen zurück, ohne Kommentar."
+    "You correct only ASR errors in speech transcripts. "
+    "The input transcript order is binding: keep every sentence and statement "
+    "in the same chronological order; do not move, swap or regroup anything. "
+    "Preserve every intelligible statement, question and repetition with distinct "
+    "meaning exactly; do not summarize or omit anything. Do not weaken meaning, "
+    "negation, certainty or intensity. Correct names or terms using context only "
+    "when the mapping is plausibly supported; otherwise retain the ASR wording. "
+    "Only truly unintelligible or incomplete ASR fragments may be omitted without "
+    "replacement. Preserve the transcript language. Return only the corrected "
+    "continuous prose in paragraphs separated by blank lines, without commentary."
 )
 
 CONTEXT_CLASSIFICATION_FILENAME = "context_classification.json"
@@ -33,10 +32,10 @@ CHARS_PER_OUTPUT_TOKEN_ESTIMATE = 4
 MIN_SINGLE_PASS_OUTPUT_RATIO = 0.6
 
 REPETITION_RETRY_INSTRUCTION = (
-    "Die vorherige Ausgabe enthielt eine wiederholte Passage. Gib den bereinigten "
-    "Text erneut aus, vollständig und genau einmal: Wiederhole keinen Satz und "
-    "keinen längeren Abschnitt, außer die Wiederholung steht bereits im Transkript. "
-    "Behalte dabei die Satzreihenfolge des Eingangstranskripts exakt bei."
+    "The previous output contained a repeated passage. Return the corrected text "
+    "again, completely and exactly once: do not repeat any sentence or longer "
+    "passage unless the repetition already appears in the transcript. "
+    "Preserve the input transcript sentence order exactly."
 )
 
 MIN_CHUNKED_AGGREGATE_OUTPUT_RATIO = 0.55

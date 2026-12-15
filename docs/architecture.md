@@ -1,118 +1,109 @@
-# Architektur
+# Architecture
 
-AudioAnalysis trennt fachliche Verarbeitung, Anwendungsabläufe und externe Dienste.
-Der installierte Einstieg bleibt `audioanalysis` beziehungsweise `audioanalysis.cli:main`.
-Interne Python-Importpfade sind keine Kompatibilitätsschnittstelle.
+Hermes-Transcription-Workflow separates domain processing, application workflows and
+external services. The installed entry point remains `audioanalysis` or
+`audioanalysis.cli:main`. Internal Python import paths are not compatibility interfaces.
 
-## Pakete und Abhängigkeiten
+## Packages and dependencies
 
-| Paket | Zuständigkeit | Interne Abhängigkeiten |
+| Package | Responsibility | Internal dependencies |
 | --- | --- | --- |
-| `core` | Fachliche Typen, Fehler, Validierung, Chunkbudgets und Service-Protokolle | nur `core` und Standardbibliothek |
-| `config` | Umgebung, Workflow-JSON, Run-Profile und Promptdateien auflösen | `core`, `config` |
-| `processing` | Korrektur, Qualitätsprüfung, Klassifikation, Tags, Analyse und Requirements | `core`, `processing` |
-| `application` | Aufnahme, Batch, Resume, Lieferung, Jobs und Inbox steuern | `core`, `config`, `processing`, `application` |
-| `adapters` | ASR, LLM und Artefaktablage; Termux und Scheduler als Eingänge | Fachtypen, Infrastruktur und benötigte Fachfunktionen |
-| `infrastructure` | HTTP, FFmpeg, Cacheidentität, atomare Dateien, Sperren und Prozesssteuerung | `core`, `infrastructure` |
-| `cli` | Argumente, Ausgabe und Exitcodes der Unterbefehle | Anwendungsdienste und Aufbau der Adapter |
+| `core` | Domain types, errors, validation, chunk budgets and service protocols | `core` and the standard library only |
+| `config` | Resolve environment, workflow JSON, run profiles and prompt files | `core`, `config` |
+| `processing` | Correction, quality checks, classification, tagging, analysis and requirements | `core`, `processing` |
+| `application` | Orchestrate recordings, batches, resume, delivery, jobs and inbox | `core`, `config`, `processing`, `application` |
+| `adapters` | ASR, LLM and artifact storage; Termux and scheduler entry points | Domain types, infrastructure and required domain functions |
+| `infrastructure` | HTTP, FFmpeg, cache identity, atomic files, locks and process control | `core`, `infrastructure` |
+| `cli` | Subcommand arguments, output and exit codes | Application services and adapter composition |
 
-`bootstrap.build_services()` verbindet die konkreten Adapter mit expliziten,
-unveränderlichen Service-Gruppen. Die Verarbeitung erhält diese Gruppen als
-`services` und importiert keine konkreten Provider. Reine Fachregeln, Fehlerklassen
-und Einstellungsberechnungen werden direkt aus `core` verwendet, nicht als Adapter
-verdrahtet. Ausgehende ASR-, LLM- und Speicheradapter importieren weder CLI noch
-Anwendungsabläufe und greifen nicht auf den Service-Container zurück. Paketinitialisierungen
-laden keine optionalen Integrationen. Die CLI lädt Termux erst beim ausgewählten
-Watch-Unterbefehl.
+`bootstrap.build_services()` connects concrete adapters through explicit, immutable
+service groups. Processing receives these groups as `services` and does not import
+concrete providers. Pure domain rules, error classes and settings calculations are
+used directly from `core`, rather than wired as adapters. Outbound ASR, LLM and storage
+adapters import neither the CLI nor application workflows and do not access the
+service container. Package initializers do not load optional integrations. The CLI
+loads Termux only for the selected watch subcommand.
 
-Die Architekturtests unter `tests/architecture` prüfen Schichtgrenzen und den
-Importgraphen einschließlich Typimporten und statisch auflösbarer dynamischer
-Imports. Sie verhindern Kreisabhängigkeiten, Dateizugriffe in der Fachverarbeitung
-und Prozessumgebungszugriffe außerhalb der Eingangsauflösung.
+Architecture tests under `tests/architecture` check layer boundaries and the import
+graph, including type imports and statically resolvable dynamic imports. They prevent
+cycles, file access in domain processing and process-environment access outside
+invocation resolution.
 
-## Konfiguration und Verarbeitung
+## Configuration and processing
 
-Die CLI lädt `.env` beziehungsweise `.env.termux` und erzeugt anschließend einen
-unveränderlichen `RuntimeSettings`-Snapshot. Die Standardoperationen von `Mapping` bleiben verfügbar; die Eingabewerte
-liegen in einer geschützten Kopie. Auch die Slot- und Schrittzuordnungen eines
-Run-Profils sind gegen nachträgliche Änderungen geschützt. Workflow-Einstellungen, Modellslots
-und lokale ASR-Einstellungen werden daraus typisiert aufgelöst. Die bestehenden
-Prioritäten bleiben erhalten; ein ausdrücklich gesetzter ASR-Modellpfad aus der
-Umgebung hat Vorrang vor dem Profilpfad. Prozessübergreifende Jobs erhalten ihre
-Eingaben über Argumente und die Kindprozessumgebung, niemals über gespeicherte
-Zugangsdaten.
+The CLI loads `.env` or `.env.termux`, then creates an immutable `RuntimeSettings`
+snapshot. Standard `Mapping` operations remain available; input values are held in a
+protected copy. Run-profile slot and step mappings are also protected against later
+mutation. Workflow settings, model slots and local ASR settings are resolved into
+typed values. Existing precedence is preserved: an explicitly configured ASR model
+path from the environment overrides the profile path. Cross-process jobs receive
+inputs through arguments and the child-process environment, never stored credentials.
 
-Batch und Resume leiten auftragsbezogene Einstellungen ab, ohne `os.environ` zu
-verändern. `config.workflow.workflow_settings` ist dafür eine reine Transformation
-ohne temporären Prozesszustand oder Kontextmanager. Auch Providerfunktionen erhalten den Snapshot ausdrücklich. Ermittelter
-Modellkontext gehört zum aufgelösten Modellslot; die Verarbeitung exportiert ihn
-nicht zurück in die Prozessumgebung.
+Batch and resume derive invocation settings without changing `os.environ`.
+`config.workflow.workflow_settings` is a pure transformation without temporary process
+state or context managers. Provider functions also receive the snapshot explicitly.
+Detected model context belongs to the resolved model slot; processing does not export
+it back to the process environment.
 
-`application.pipeline.process_file` verarbeitet eine Aufnahme. Korrektur,
-Kontextklassifikation, Segmentierung, Retry-Regeln und Qualitätsbewertung sind
-getrennte Verarbeitungsdienste. ASR-Dispatch, Audio-Chunking, FFmpeg, Cache und
-Transkriptserialisierung liegen ebenfalls in getrennten Modulen. Speicheradapter
-schreiben Berichte und Transkripte; die Fachverarbeitung erzeugt deren Inhalte.
-`config` lädt Promptdateien und relative Beispiele als `PromptTemplate`;
-`processing.prompts` setzt daraus ohne Dateizugriff die Modellprompts zusammen.
-Der Aufbau eines Profilrouters gehört in die Anwendungsschicht. Der konfigurierte
-LLM-Provider bestimmt die Reasoning-Kompatibilität unabhängig von ASR-Engine und
-Betriebssystem. Bestehende Fehlertypnamen in Ergebnisberichten bleiben erhalten.
+`application.pipeline.process_file` processes one recording. Correction, context
+classification, segmentation, retry rules and quality assessment are separate processing
+services. ASR dispatch, audio chunking, FFmpeg, caching and transcript serialization
+also have separate modules. Storage adapters write reports and transcripts; domain
+processing creates their contents. `config` loads prompt files and relative examples
+as `PromptTemplate`; `processing.prompts` assembles model prompts without file access.
+Profile-router construction belongs to the application layer. The configured LLM
+provider determines reasoning compatibility independently of the ASR engine and operating
+system. Existing error type names in result reports are preserved.
 
-Batch und Resume verwenden `application.delivery` für dieselbe Archivierung und
-Lieferung. Termux verwendet die gemeinsamen Sprach-, Korrektur-, Qualitäts- und
-Berichtsdienste, behält aber seine Reihenfolge, Upload-Bestätigung, E-Mail und den
-Löschschutz. Resume-Tagging übernimmt Kontextlabel, primären Ordner und Quelldatei
-weiterhin aus den vorhandenen Artefakten.
+Batch and resume use `application.delivery` for the same archiving and delivery.
+Termux uses the shared language, correction, quality and reporting services while
+retaining its ordering, upload confirmation, email and deletion safeguards. Resume
+tagging continues to take the context label, primary folder and source file from
+existing artifacts.
 
-## Parallelität und Diagnostik
+## Concurrency and diagnostics
 
-Der Batch-Executor verteilt Aufnahmen auf Threads. Modellzugriffe verwenden
-Betriebssystemsperren für die normalisierte Kombination aus Endpunkt und Modell.
-Diese gelten zwischen unabhängigen Jobs und unterschiedlich benannten Profilslots
-bei gemeinsamem lokalem Sperrverzeichnis. Preflight, Modellproben und eigentliche
-Requests verwenden dieselbe Sperre; unterschiedliche Modelle dürfen parallel
-arbeiten. Die Betriebssystemsperren werden bei Prozessabbruch freigegeben.
-Auftrags- und Archivlocks schützen weiterhin die jeweiligen Ausgabeziele.
+The batch executor distributes recordings across threads. Model access uses operating
+system locks for the normalized endpoint/model combination. These apply across independent
+jobs and differently named profile slots sharing a local lock directory. Preflight,
+model probes and actual requests use the same lock; different models can run concurrently.
+Operating system locks are released when the process terminates. Job and archive locks
+continue to protect their respective output destinations.
 
-Der LLM-Adapter bekommt einen `DiagnosticSink` ausdrücklich übergeben. Er importiert
-keinen Ausführungsbericht und verwendet keine globale oder threadlokale
-Collector-Bindung. Pro Aufnahme wird eine eigene Service-Gruppe mit dem zugehörigen
-Empfänger abgeleitet. Berichtsschema und Artefaktnamen bleiben unverändert.
+The LLM adapter explicitly receives a `DiagnosticSink`. It imports no execution report
+and uses no global or thread-local collector binding. Each recording gets a derived
+service group with its own sink. Report schemas and artifact names are unchanged.
 
-`application.jobs` beaufsichtigt einen eigenen Unterprozess;
-`cli.worker` ist dessen privater Programmeinstieg. Prozessgruppen beziehungsweise
-Windows Job Objects kapseln die Prozesssteuerung. Inbox bestätigt stabile Dateien
-einzeln; der macOS-LaunchAgent startet denselben Eingangsdienst. Hermes verwendet
-ausschließlich die installierte CLI.
+`application.jobs` supervises a dedicated subprocess; `cli.worker` is its private entry
+point. Process groups or Windows Job Objects encapsulate process control. The inbox
+acknowledges stable files individually; the macOS LaunchAgent starts the same inbox
+service. Hermes uses only the installed CLI.
 
-## Prüfung und Ressourcen
+## Verification and resources
 
-Die Tests sind nach Schichten unter `tests/` gegliedert. Sie verwenden synthetische
-Dateien und kontrollierte Backends. Paket-Smokes prüfen installierte Wheels und
-sdists einschließlich der CLI und unterbinden unerwartete HTTP-Anfragen.
-Die Typprüfung von `core` und `bootstrap` sichert die wichtigsten Callback- und
-Adapterprotokolle zusätzlich in lokaler CI und GitHub-CI ab.
-Reale Geräte- und Modellabnahmen bleiben gesonderte Schritte.
+Tests are grouped by layer under `tests/`. They use synthetic files and controlled
+backends. Package smoke checks exercise installed wheels and sdists, including the
+CLI, and block unexpected HTTP requests. Type checks for `core` and `bootstrap`
+additionally verify key callback and adapter protocols in local and GitHub CI.
+Real device and model acceptance remains a separate step.
 
-Promptdateien bleiben unter `audioanalysis/prompts`; ihre Auflösung über
-`importlib.resources` hängt nicht vom Arbeitsverzeichnis oder der Modultiefe ab.
-In `scripts/` verbleiben ausschließlich Plattforminstallation und Release-Prüfungen.
+Prompt files remain under `audioanalysis/prompts`; resolution through `importlib.resources`
+depends on neither the working directory nor module depth. `scripts/` contains only
+platform installation and release checks.
 
-Optionen und Ergebnisvertrag: [CLI-Referenz](release/cli-artifacts.md).
-Einrichtung und Datenübertragung: [Betrieb](release/configuration-data-flows.md).
-Prüfverfahren: [Release-Prüfung](release/package-verification.md).
+Options and artifact contract: [CLI reference](release/cli-artifacts.md).
+Setup and data transfer: [Operations](release/configuration-data-flows.md).
+Verification procedures: [Release verification](release/package-verification.md).
 
-## Erweiterbare Auswertungen
+## Extensible evaluations
 
-`core.evaluations` definiert den Auswertungsvertrag und eine unveränderliche Registry
-mit Abhängigkeitsplanung. `application.evaluations.catalog` registriert eingebaute,
-konfigurierte und zusätzliche Python-Auswertungen. Der gemeinsame Runner übernimmt
-Reihenfolge, Status, Ergebnisübergabe und Artefaktmanifest für Pipeline und Resume.
-Modell-Preflight wird aus demselben Plan abgeleitet. Requirements übernimmt das
-Ergebnis der vorgeschalteten Themenklassifikation.
+`core.evaluations` defines the evaluation contract and an immutable registry with
+dependency planning. `application.evaluations.catalog` registers built-in, configured
+and additional Python evaluations. The shared runner handles ordering, status, result
+handoff and the artifact manifest for pipeline and resume. Model preflight derives
+from the same plan. Requirements extraction reuses the preceding topic-classification result.
 
-Die Registry wird pro Aufruf aufgebaut und kann zwischen Aufnahme-Threads geteilt
-werden; Ergebnisse und Ausführungsstatus bleiben aufnahmespezifisch. Der normale
-Ablauf und Resume enthalten keine Auswertungs-Fallunterscheidungen mehr.
-Weitere Verträge und Beispiele stehen unter [Auswertungen](evaluations.md).
+The registry is built per invocation and can be shared across recording threads;
+results and execution status remain specific to each recording. Normal execution and
+resume contain no evaluation-specific branches. See [Evaluations](evaluations.md)
+for contracts and examples.

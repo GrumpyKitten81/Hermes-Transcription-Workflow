@@ -1,4 +1,4 @@
-# AudioAnalysis agent notes
+# Hermes-Transcription-Workflow agent notes
 
 ## Public entrypoint
 

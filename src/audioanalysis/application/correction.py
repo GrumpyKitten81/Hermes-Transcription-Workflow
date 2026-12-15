@@ -49,19 +49,19 @@ def correct_transcript_file(
         transcript = sanitize_asr_transcript(transcript)
         if not transcript:
             raise TranscriptRejectedError(
-                f"Zurückgewiesen: nach ASR-Bereinigung kein Text " f"({transcript_path.name})."
+                f"Rejected: no text after ASR cleanup " f"({transcript_path.name})."
             )
         cleaned_length = len(transcript)
         if cleaned_length < MIN_CORRECTION_TRANSCRIPT_CHARS:
             raise TranscriptRejectedError(
-                f"Zurückgewiesen: Transkript zu kurz für Korrektur "
-                f"({cleaned_length} Zeichen, Mindestlänge "
+                f"Rejected: transcript too short for correction "
+                f"({cleaned_length} characters, minimum length "
                 f"{MIN_CORRECTION_TRANSCRIPT_CHARS})."
             )
         if looks_like_failed_transcription(transcript):
             raise TranscriptRejectedError(
-                "Zurückgewiesen: Transkript wirkt wie fehlerhafte ASR-Wiederholung "
-                "(nach Bereinigung unbrauchbar)."
+                "Rejected: transcript appears to contain erroneous ASR repetition "
+                "(unusable after cleanup)."
             )
 
     transcript = apply_transcript_structure(transcript, settings=settings)
@@ -81,7 +81,7 @@ def correct_transcript_file(
     context = context_by_id(
         services.prompts.load_context_config(config_path, settings=settings)["contexts"]
     )[classification.context_id]
-    print(f"Kontext: {classification.label} ({classification.context_id})", flush=True)
+    print(f"Context: {classification.label} ({classification.context_id})", flush=True)
     json_path = transcript_path.parent / "transcript.json"
     services.storage.save_context_classification(
         transcript_path.parent,
@@ -108,5 +108,5 @@ def correct_transcript_file(
         transcript_path.parent, raw_for_review, cleaned
     )
     for warning in warnings:
-        print(f"Warnung: Korrektur-Review: {warning}", flush=True)
+        print(f"Warning: correction review: {warning}", flush=True)
     return CorrectionResult(cleaned_path=resolved_cleaned_path, classification=classification)

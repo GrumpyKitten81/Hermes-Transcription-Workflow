@@ -26,10 +26,10 @@ def format_analysis_segment_hint(segment_index: int | None, total_segments: int 
     if total_segments == 1:
         return ""
     return (
-        f"Dies ist Abschnitt {segment_index} von {total_segments} eines längeren Gesprächs. "
-        "Analysiere nur den folgenden Transkript-Abschnitt. "
-        "Erstelle keinen separaten Management-Summary-Block; "
-        "fokussiere auf die Themen in diesem Abschnitt.\n\n"
+        f"This is segment {segment_index} of {total_segments} of a longer conversation. "
+        "Analyze only the following transcript segment. "
+        "Do not create a separate Management Summary block; "
+        "focus on the topics in this segment.\n\n"
     )
 
 
@@ -60,8 +60,8 @@ def _classification_segment_hint(segment_index: int | None, total_segments: int 
     if segment_index is None or total_segments is None:
         return ""
     return (
-        f"Dies ist Abschnitt {segment_index} von {total_segments}. "
-        "Berücksichtige nur den folgenden Transkript-Abschnitt.\n\n"
+        f"This is segment {segment_index} of {total_segments}. "
+        "Consider only the following transcript segment.\n\n"
     )
 
 
@@ -77,7 +77,7 @@ def build_topic_classification_prompts(
     topic_list = build_topic_list_for_classification(config["topics"])
     user_prompt = config["classification_prompt"].format(topic_list=topic_list, example=example)
     segment_hint = _classification_segment_hint(segment_index, total_segments)
-    user_prompt = f"{user_prompt}\n\n---\n\n{segment_hint}Transkript:\n\n{transcript}"
+    user_prompt = f"{user_prompt}\n\n---\n\n{segment_hint}Transcript:\n\n{transcript}"
     return (config["classification_system_prompt"], user_prompt)
 
 
@@ -95,7 +95,7 @@ def build_requirements_extraction_prompts(
     segment_hint = _classification_segment_hint(segment_index, total_segments)
     transcript_block = f"{segment_hint}{transcript}" if segment_hint else transcript
     user_prompt = config["extraction_prompt_template"].format(
-        topics_present=topics_present or "(keine)", example=example, transcript=transcript_block
+        topics_present=topics_present or "(none)", example=example, transcript=transcript_block
     )
     return (config["extraction_system_prompt"], user_prompt)
 
@@ -112,5 +112,5 @@ def build_folder_classification_prompts(
     label_list = build_label_list_for_classification(config)
     user_prompt = config["classification_prompt"].format(label_list=label_list, example=example)
     segment_hint = _classification_segment_hint(segment_index, total_segments)
-    user_prompt = f"{user_prompt}\n\n---\n\n{segment_hint}Transkript:\n\n{transcript}"
+    user_prompt = f"{user_prompt}\n\n---\n\n{segment_hint}Transcript:\n\n{transcript}"
     return (config["classification_system_prompt"], user_prompt)

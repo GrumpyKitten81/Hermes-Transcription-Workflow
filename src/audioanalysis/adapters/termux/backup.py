@@ -111,7 +111,9 @@ def watch_lock(watch_dir: Path) -> Iterator[None]:
             stack.enter_context(file_lock(directory / ".audioanalysis-watch.lock"))
         except RuntimeError as exc:
             cause = exc.__cause__
-            if not isinstance(cause, OSError) or cause.errno not in {errno.ENOSYS, errno.EOPNOTSUPP}:
+            if not isinstance(cause, OSError) or cause.errno not in {
+                errno.ENOSYS, errno.EOPNOTSUPP
+            }:
                 raise
             # Android shared storage can open the file but does not support flock.
             lock_name = hashlib.sha256(os.fsencode(directory)).hexdigest() + ".lock"

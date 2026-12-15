@@ -40,11 +40,11 @@ def test_split_transcript_for_correction_keeps_short_text():
 def test_correction_system_prompt_preserves_content_and_semantic_strength():
     prompt = processing_correction_prompts.CORRECTION_SYSTEM_PROMPT
 
-    assert "Reihenfolge des Eingangstranskripts ist bindend" in prompt
-    assert "verschiebe, vertausche oder gruppiere nichts um" in prompt
-    assert "jede verständliche Aussage, Frage und Wiederholung mit eigener Aussage" in prompt
-    assert "Negationen, Gewissheit oder Intensität nicht ab" in prompt
-    assert "wirklich unverständliche oder abgebrochene ASR-Fragmente" in prompt
+    assert "input transcript order is binding" in prompt
+    assert "do not move, swap or regroup anything" in prompt
+    assert "every intelligible statement, question and repetition with distinct" in prompt
+    assert "negation, certainty or intensity" in prompt
+    assert "truly unintelligible or incomplete ASR fragments" in prompt
 
 
 def test_split_transcript_for_correction_splits_on_sentence_boundaries():
@@ -224,7 +224,7 @@ def test_correct_transcript_local_splits_when_configured(monkeypatch):
 
     def fake_complete_text(_system_prompt, user_prompt, **_kwargs):
         calls.append((user_prompt, _kwargs.get("max_tokens")))
-        transcript_part = user_prompt.rsplit("Transkript:\n", 1)[-1].strip()
+        transcript_part = user_prompt.rsplit("Transcript:\n", 1)[-1].strip()
         return f"bereinigt-{len(calls)} {transcript_part}"
 
     monkeypatch.setenv("TRANSCRIPT_CORRECTION_CHUNK_CHARS", "1000")
@@ -242,8 +242,8 @@ def test_correct_transcript_local_splits_when_configured(monkeypatch):
 
     assert cleaned.startswith("bereinigt-1 ")
     assert "\n\nbereinigt-2 " in cleaned
-    assert "Abschnitt 1 von 2" in calls[0][0]
-    assert "Abschnitt 2 von 2" in calls[1][0]
+    assert "segment 1 of 2" in calls[0][0]
+    assert "segment 2 of 2" in calls[1][0]
     assert calls[0][1] == 30000
     assert calls[1][1] == 30000
 
@@ -277,7 +277,7 @@ def test_correct_transcript_local_splits_long_text_by_default(monkeypatch):
 
     def fake_complete_text(_system_prompt, user_prompt, **_kwargs):
         max_tokens_calls.append(_kwargs.get("max_tokens"))
-        transcript_part = user_prompt.rsplit("Transkript:\n", 1)[-1].strip()
+        transcript_part = user_prompt.rsplit("Transcript:\n", 1)[-1].strip()
         return f"bereinigt-{len(max_tokens_calls)} {transcript_part}"
 
     monkeypatch.delenv("TRANSCRIPT_CORRECTION_CHUNK_CHARS", raising=False)
@@ -352,7 +352,7 @@ def test_correct_transcript_local_retries_unexpected_repeated_passage(monkeypatc
 
     assert cleaned == "Einleitung. Bereinigter Text."
     assert len(calls) == 2
-    assert "Die vorherige Ausgabe enthielt eine wiederholte Passage" in calls[1]
+    assert "The previous output contained a repeated passage" in calls[1]
 
 
 def test_correct_transcript_local_strips_repeat_that_persists_after_retry(monkeypatch):

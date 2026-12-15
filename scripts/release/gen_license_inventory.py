@@ -3,8 +3,8 @@
 
 Reads poetry.lock and queries PyPI for the license metadata of every pinned
 package. Prints a markdown table to stdout; paste/replace it into the
-"Python-Abhaengigkeiten" section of the inventory after each lock update.
-Offline fallback: licenses fall back to "nicht deklariert" per package when
+"Python dependencies" section of the inventory after each lock update.
+Offline fallback: licenses fall back to "not declared" per package when
 PyPI is unreachable.
 """
 
@@ -43,10 +43,10 @@ def fetch_license(name: str, version: str) -> str:
         if raw and len(raw) <= 50 and not raw.lower().startswith("copyright"):
             lic = raw
         elif raw.lower().startswith(("mit", "bsd", "apache")):
-            lic = raw.split()[0].capitalize() + " (PyPI-Text)"
+            lic = raw.split()[0].capitalize() + " (PyPI text)"
         else:
-            lic = "offen (PyPI-Text pruefen)"
-    return (lic or "nicht deklariert").strip()[:80]
+            lic = "unresolved (review PyPI text)"
+    return (lic or "not declared").strip()[:80]
 
 
 def main() -> int:
@@ -56,7 +56,7 @@ def main() -> int:
         print(f"missing {lock_path}", file=sys.stderr)
         return 2
     lock = tomllib.loads(lock_path.read_text())
-    print("| Paket | Version | Gruppe | Lizenz (PyPI-Metadaten) |")
+    print("| Package | Version | Group | License (PyPI metadata) |")
     print("| --- | --- | --- | --- |")
     for pkg in sorted(lock["package"], key=lambda p: p["name"].lower()):
         groups = ",".join(sorted(pkg.get("groups", [])))

@@ -10,7 +10,7 @@ requires-python = ">=3.10,<4.0"
 dependencies = ["python-dotenv>=1.0.1,<2.0.0", "watchdog>=4.0.2,<5.0.0"]
 
 [project.urls]
-Repository = "https://github.com/GrumpyKitten81/AudioAnalysis"
+Repository = "https://github.com/GrumpyKitten81/Hermes-Transcription-Workflow"
 
 [tool.poetry]
 package-mode = true

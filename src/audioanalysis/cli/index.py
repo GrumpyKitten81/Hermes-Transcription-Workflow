@@ -16,26 +16,26 @@ from audioanalysis.core.settings import DEFAULT_SETTINGS, RuntimeSettings
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description=("Baut transcripts_index.csv/.jsonl aus den Aufnahme-ZIPs im Archiv neu auf.")
+        description=("Rebuild transcripts_index.csv/.jsonl from recording ZIPs in the archive.")
     )
     parser.add_argument(
         "--archive-dir",
         type=Path,
         default=None,
-        help=f"Archiv-Wurzel mit YYYY/MM/DD/*.zip (default: ${ARCHIVE_DIR_ENV}).",
+        help=f"Archive root containing YYYY/MM/DD/*.zip (default: ${ARCHIVE_DIR_ENV}).",
     )
     parser.add_argument(
         "--extra-root",
         type=Path,
         action="append",
         default=None,
-        help="Weitere Archiv-Wurzel (z. B. Google-Drive-Spiegel); wiederholbar.",
+        help="Additional archive root (e.g. Google Drive mirror); repeatable.",
     )
     parser.add_argument(
         "--index-dir",
         type=Path,
         default=None,
-        help="Zielordner für die Index-Dateien (default: Archiv-Wurzel).",
+        help="Destination for index files (default: archive root).",
     )
     return parser.parse_args(argv)
 
@@ -46,16 +46,16 @@ def main(
     args = parse_args(argv)
     archive_dir = resolve_archive_dir(args.archive_dir, settings=settings)
     if archive_dir is None:
-        print(f"Error: --archive-dir oder {ARCHIVE_DIR_ENV} erforderlich.", file=sys.stderr)
+        print(f"Error: --archive-dir or {ARCHIVE_DIR_ENV} is required.", file=sys.stderr)
         return 2
     if not archive_dir.is_dir():
-        print(f"Error: Archiv-Ordner nicht gefunden: {archive_dir}", file=sys.stderr)
+        print(f"Error: Archive directory not found: {archive_dir}", file=sys.stderr)
         return 1
     csv_path, jsonl_path, count = build_index(
         archive_dir,
         extra_roots=args.extra_root,
         index_dir=args.index_dir,
     )
-    print(f"Index: {csv_path} ({count} Aufnahmen)")
+    print(f"Index: {csv_path} ({count} recordings)")
     print(f"Index: {jsonl_path}")
     return 0

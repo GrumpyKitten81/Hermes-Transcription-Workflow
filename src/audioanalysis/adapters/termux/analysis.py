@@ -178,15 +178,15 @@ def try_verify_uploaded_audio(
         ):
             return True
         notifier.notify(
-            "AudioAnalysis",
+            "Hermes-Transcription-Workflow",
             f"Drive verify warning: {uploaded_file_name} not found in {drive_folder}",
         )
         return False
     except RcloneError as exc:
-        notifier.notify("AudioAnalysis", f"Drive verify warning: {exc}")
+        notifier.notify("Hermes-Transcription-Workflow", f"Drive verify warning: {exc}")
         return False
     except Exception as exc:  # noqa: BLE001
-        notifier.notify("AudioAnalysis", f"Drive verify warning: {exc}")
+        notifier.notify("Hermes-Transcription-Workflow", f"Drive verify warning: {exc}")
         return False
 
 
@@ -284,7 +284,7 @@ def backup_audio_to_drive(
     *,
     rclone_log_path: Path | None = None,
     run_log: WorkflowRunLog | None = None,
-    notify_title: str = "AudioAnalysis",
+    notify_title: str = "Hermes-Transcription-Workflow",
     continue_message: str = "Continuing analysis; audio upload reported success by rclone",
     settings: RuntimeSettings = DEFAULT_SETTINGS,
 ) -> str:
@@ -370,7 +370,7 @@ def is_retryable_workflow_error(exc: Exception) -> bool:
 
 def remove_local_audio_after_backup(audio_path: Path, notifier: Notifier) -> None:
     # Deletion is deliberately disabled until a persistent integrity proof exists.
-    notifier.notify("AudioAnalysis", f"Original retained: {audio_path.name}")
+    notifier.notify("Hermes-Transcription-Workflow", f"Original retained: {audio_path.name}")
 
 
 def build_success_mail_body(
@@ -567,11 +567,14 @@ def send_workflow_error_mail(
     settings: RuntimeSettings = DEFAULT_SETTINGS,
 ) -> None:
     if send_mail is None:
-        notifier.notify("AudioAnalysis", "Error mail skipped: Termux mailer could not be imported.")
+        notifier.notify(
+            "Hermes-Transcription-Workflow",
+            "Error mail skipped: Termux mailer could not be imported.",
+        )
         return
 
     _category, short_reason = classify_workflow_error(exc)
-    subject = f"AudioAnalysis ERROR {base_name} — {short_reason}"
+    subject = f"Hermes-Transcription-Workflow ERROR {base_name} — {short_reason}"
     body = build_error_mail_body(
         audio_path=audio_path,
         base_name=base_name,
@@ -583,7 +586,7 @@ def send_workflow_error_mail(
     )
 
     try:
-        notifier.notify("AudioAnalysis", f"Sending error mail: {audio_path.name}")
+        notifier.notify("Hermes-Transcription-Workflow", f"Sending error mail: {audio_path.name}")
         send_mail(
             subject=redact_secrets(subject, settings=settings),
             body=redact_secrets(body, settings=settings),
@@ -617,7 +620,7 @@ def _run_analysis_workflow(
             "info", "transcribe", f"Using transcription backend: {transcription_backend}"
         )
 
-    notifier.notify("AudioAnalysis", f"Detecting language: {path.name}")
+    notifier.notify("Hermes-Transcription-Workflow", f"Detecting language: {path.name}")
     detection = detect_language(
         audio_path=path,
         output_dir=output_dir,
@@ -643,7 +646,9 @@ def _run_analysis_workflow(
                 ),
             )
 
-    notifier.notify("AudioAnalysis", f"Transcribing {path.name} as {detection.language}")
+    notifier.notify(
+        "Hermes-Transcription-Workflow", f"Transcribing {path.name} as {detection.language}"
+    )
     layout = RunOutputLayout.for_run_dir(
         output_dir, language=detection.language, recording_id=base_name
     )
@@ -679,7 +684,7 @@ def _run_analysis_workflow(
     if run_log is not None:
         run_log.record("info", "transcribe", "Transcription saved")
 
-    notifier.notify("AudioAnalysis", f"Preprocessing transcript: {path.name}")
+    notifier.notify("Hermes-Transcription-Workflow", f"Preprocessing transcript: {path.name}")
     preprocessed = preprocess_transcript(
         transcript=transcript,
         language=detection.language,
@@ -724,7 +729,7 @@ def _run_analysis_workflow(
     if run_log is not None:
         run_log.record("info", "reports", f"Generated {len(report_paths)} report(s)")
 
-    notifier.notify("AudioAnalysis", f"Uploading artifacts to Drive: {path.name}")
+    notifier.notify("Hermes-Transcription-Workflow", f"Uploading artifacts to Drive: {path.name}")
     upload_artifacts_to_drive(
         drive_folder,
         [transcript_path, cleaned_transcript_path, json_path, tid_path, *report_paths],
@@ -737,10 +742,10 @@ def _run_analysis_workflow(
     if send_mail is None:
         raise RuntimeError("Termux mailer could not be imported.")
 
-    notifier.notify("AudioAnalysis", f"Sending mail: {path.name}")
+    notifier.notify("Hermes-Transcription-Workflow", f"Sending mail: {path.name}")
     try:
         send_mail(
-            subject=f"AudioAnalysis {base_name} ({detection.language})",
+            subject=f"Hermes-Transcription-Workflow {base_name} ({detection.language})",
             body=build_success_mail_body(
                 audio_path=path,
                 language=detection.language,
@@ -846,7 +851,7 @@ def _process_audio_file_locked(
             finish_backup(
                 path, signature, state, safe.RcloneRemote(entry["remote"]), entry["remote_path"]
             )
-        notifier.notify("AudioAnalysis", f"Already processed: {path.name}")
+        notifier.notify("Hermes-Transcription-Workflow", f"Already processed: {path.name}")
         return
 
     base_name = timestamped_base_name(path)
@@ -882,7 +887,7 @@ def _process_audio_file_locked(
                 run_log.attempt = attempt
                 if attempt > 0:
                     notifier.notify(
-                        "AudioAnalysis",
+                        "Hermes-Transcription-Workflow",
                         f"Retrying for {path.name} ({attempt}/{max_retries})",
                     )
                     run_log.record(
@@ -922,7 +927,7 @@ def _process_audio_file_locked(
                     )
                     finish_backup(path, signature, state, remote, target)
                     run_log.record("info", "workflow", f"Completed successfully: {path.name}")
-                    notifier.notify("AudioAnalysis", f"Done: {path.name}")
+                    notifier.notify("Hermes-Transcription-Workflow", f"Done: {path.name}")
                     return
                 except Exception as exc:  # noqa: BLE001
                     last_exc = exc

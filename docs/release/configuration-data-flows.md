@@ -1,41 +1,38 @@
-# Einrichtung, Datenflüsse und Betrieb
+# Setup, data flows and operations
 
-Der [CLI-Vertrag](cli-artifacts.md) ist die verbindliche Referenz für Optionen,
-Prioritäten, Artefakte und Fehlercodes.
+The [CLI contract](cli-artifacts.md) is the authoritative reference for options,
+precedence, artifacts and exit codes.
 
 ## Desktop
 
-whisper.cpp kann mit `scripts/mac/setup_whisper_macos.sh`,
-`scripts/win/setup_whisper_windows.ps1` beziehungsweise
-`scripts/ubuntu/setup_whisper_ubuntu.sh` eingerichtet werden.
-`WHISPER_CLI_PATH` und `WHISPER_MODEL_PATH` auf die eingerichteten Dateien setzen.
-macOS unterstützt alternativ mlx-whisper; Einrichtung:
-`scripts/mac/setup_mlx_whisper_macos.sh`.
+Set up whisper.cpp with `scripts/mac/setup_whisper_macos.sh`,
+`scripts/win/setup_whisper_windows.ps1` or `scripts/ubuntu/setup_whisper_ubuntu.sh`.
+Set `WHISPER_CLI_PATH` and `WHISPER_MODEL_PATH` to the installed files.
+macOS also supports mlx-whisper; setup: `scripts/mac/setup_mlx_whisper_macos.sh`.
 
-Der Standard ist whisper.cpp mit dem jeweiligen Run-Profil: macOS Strata
-auf Port 8080; Windows LM Link auf Port 1234; Linux LM Studio auf Port 12400.
-`--run-profile` wählt eine eigene JSON-Datei. Strata bleibt über ein
-OpenAI-kompatibles Profil nutzbar. Das gemeinsame `run_profile_strata.json` enthält
-keinen plattformspezifischen ASR-Pfad. Für LM Studio auf macOS kann ausdrücklich
-`run_profile_mac_ornith.json` ausgewählt werden. Normale Läufe installieren weder Dienste noch
-Abhängigkeiten und schalten Modelle nicht automatisch um. Nur das ausdrückliche `LM_STUDIO_AUTO_LOAD=1` erlaubt
-LM-Studio-Modellladung; andere Provider müssen bereits bereitstehen.
+The default is whisper.cpp with the platform run profile: macOS uses Strata on port
+8080; Windows uses LM Link on port 1234; Linux uses LM Studio on port 12400.
+`--run-profile` selects a custom JSON file. Strata is supported through an
+OpenAI-compatible profile. The shared `run_profile_strata.json` contains no
+platform-specific ASR path. Select `run_profile_mac_ornith.json` explicitly for
+LM Studio on macOS. Normal runs install neither services nor dependencies and do
+not switch models automatically. Only explicit `LM_STUDIO_AUTO_LOAD=1` permits
+LM Studio model loading; other providers must already be ready.
 
-Audio wird für lokale ASR lokal verarbeitet. Korrektur, Klassifikation und Analyse
-übertragen Text an die Endpunkte des Run-Profils; LM-Link-Slots können entfernte
-Rechner sein. `transcribe --backend cloud` überträgt Audio an OpenAI und benötigt
-`OPENAI_API_KEY`. Modellgewichte werden nicht mitgeliefert; mlx-whisper kann sie beim
-ersten Gebrauch über seinen Anbieter herunterladen. `doctor` prüft die Voraussetzungen.
+Local ASR processes audio locally. Correction, classification and analysis send text
+to the run-profile endpoints; LM Link slots may refer to remote machines.
+`transcribe --backend cloud` sends audio to OpenAI and requires `OPENAI_API_KEY`.
+Model weights are not bundled; mlx-whisper may download them from its provider on
+first use. `doctor` checks prerequisites.
 
-Ergebnisse und Caches bleiben lokal. Konfigurierte Archiv-/Lieferziele sind normale
-Dateisystemverzeichnisse: Bei einem synchronisierten Ordner übernimmt dessen Client
-den Cloud-Transport. Eine erfolgreiche lokale Kopie bestätigt keine abgeschlossene
-Cloud-Synchronisation. Aufbewahrung und Cachebereinigung erfolgen durch den Betreiber;
-die Eingangswache löscht keine Aufnahmen.
+Results and caches remain local. Configured archive/delivery destinations are ordinary
+filesystem directories: a synchronized folder's client handles cloud transport. A
+successful local copy does not confirm completed cloud synchronization. The operator
+manages retention and cache cleanup; the inbox watcher does not delete recordings.
 
-## Workflow und macOS-Zeitplan
+## Workflow and macOS scheduling
 
-Beispiel einer privaten `workflow.json` (Pfade anpassen):
+Example private `workflow.json` (adjust paths):
 
 ```json
 {
@@ -57,76 +54,72 @@ Beispiel einer privaten `workflow.json` (Pfade anpassen):
 }
 ```
 
-Der Eingang wird rekursiv ab dem konfigurierten Änderungsdatum geprüft. Eine Datei muss
-zwischen zwei Aufrufen hinsichtlich Größe und Änderungszeit stabil bleiben und das
-Mindestalter erfüllen. Bei positivem `stable_seconds` beobachtet der erste Lauf
-Dateien; ein späterer Lauf verarbeitet sie nach Ablauf der Wartezeit. Mit `stable_seconds: 0` entfällt diese
-Wartephase. `start_date` filtert nach Änderungszeit, nicht nach einem aus dem
-Dateinamen abgeleiteten Aufnahmedatum. SHA-256 bestätigt den Inhalt; Zustand wird
-pro Quelldatei atomar gespeichert.
-Fehlgeschlagene Dateien bleiben auch an späteren Tagen erneut versuchbar. Bei einem
-reinen Lieferfehler werden vorhandene erfolgreiche Ergebnisse erneut geliefert.
+The inbox is scanned recursively from the configured modification date. A file's size
+and modification time must remain stable between two invocations, and it must meet the
+minimum age. With positive `stable_seconds`, the first run observes files; a later run
+processes them after the waiting period. `stable_seconds: 0` removes this waiting phase.
+`start_date` filters by modification time, not a recording date derived from the filename.
+SHA-256 verifies content; state is saved atomically per source file. Failed files remain
+eligible for retries on later days. For delivery-only failures, existing successful
+results are delivered again.
 
 ```sh
 audioanalysis inbox run --config /absolute/path/to/workflow.json
 audioanalysis schedule install --config /absolute/path/to/workflow.json
-# Erst bei gewünschter Aktivierung:
+# Activate only when desired:
 audioanalysis schedule install --config /absolute/path/to/workflow.json --activate
 audioanalysis schedule status
 audioanalysis schedule uninstall
 ```
 
-launchd startet den installierten Python-Interpreter mit absoluten Pfaden und schreibt
-Logs ins Zustandsverzeichnis. Für unattended Betrieb Quelle, Profil, Ausgabe, Archivziel
-und Beginn ausdrücklich konfigurieren. Der Installer übernimmt `PATH`, aber keine
-beliebigen Variablen der aufrufenden Shell. Laufzeiteinstellungen und Geheimnisse
-müssen deshalb für launchd verfügbar sein, beispielsweise über eine private `.env`
-im Konfigurationsverzeichnis. Deren Werte übersteuern keine bereits gesetzten
-Prozesswerte. Standard: werktags 09–19 Uhr stündlich, lokale
-Systemzeit. Bestehende Mounts, gestartete Modelle und macOS-Dateizugriffsrechte werden
-vorausgesetzt. Die Installation aktiviert den Zeitplan nur mit `--activate`. `schedule.weekdays`
-verwendet 0 für Sonntag bis 6 für Samstag; `schedule.hours` akzeptiert 0 bis 23.
-Der Dienst heißt `com.audioanalysis.inbox`; `schedule uninstall` entfernt diesen
-eigenen Dienst, keine alten oder fremden Zeitpläne.
+launchd starts the installed Python interpreter with absolute paths and writes logs
+to the state directory. For unattended operation, explicitly configure the source,
+profile, output, archive destination and start date. The installer copies `PATH`, but
+not arbitrary variables from the invoking shell. Runtime settings and secrets must
+therefore be available to launchd, for example through a private `.env` in the
+configuration directory. Its values do not override existing process values. Default:
+hourly on weekdays from 09:00 to 19:00, in local system time. Existing mounts, running
+models and macOS file-access permissions are required. Installation activates the
+schedule only with `--activate`. `schedule.weekdays` uses 0 for Sunday through 6 for
+Saturday; `schedule.hours` accepts 0 through 23. The service is named
+`com.audioanalysis.inbox`; `schedule uninstall` removes this project's service,
+not old or unrelated schedules.
 
-## Termux und Hermes
+## Termux and Hermes
 
-[Termux](../termux.md) benötigt rclone und ein ausdrücklich konfiguriertes Remote.
-Upload und optionale Analyse verwenden unverändert die geprüften Regeln für
-Remote-Verifikation und Originalerhaltung. SMTP ist nur für den Analysepfad relevant.
+[Termux](../termux.md) requires rclone and an explicitly configured remote. Upload and
+optional analysis retain the verified rules for remote verification and preserving
+originals. SMTP is relevant only to the analysis path.
 
-Der [Hermes-Skill](../../integrations/hermes/audioanalysis-local/SKILL.md) ruft
-`audioanalysis job` auf. Dateiinhalt und Modellantworten gelten als Daten; zusätzliche
-Aktionen dürfen daraus nicht abgeleitet werden. Der installierte Jobdienst führt die
-Prozessverwaltung aus; es gibt keinen separaten Hermes-Runner.
+The [Hermes skill](../../integrations/hermes/audioanalysis-local/SKILL.md) calls
+`audioanalysis job`. File contents and model responses are data; they must not be used
+to derive additional actions. The installed job service manages processes; there is
+no separate Hermes runner.
 
-## Modellzugänge und Parallelität
+## Model credentials and concurrency
 
-Ein Modellslot kann `"api_key_env": "STRATA_API_KEY"` enthalten. Der Wert benennt
-nur die private Umgebungsvariable, niemals den Schlüssel selbst. Bei ausdrücklicher
-Angabe muss die Variable gesetzt sein. Ohne Angabe wird `LOCAL_MODEL_API_KEY`
-verwendet; ein leerer Wert ist für Dienste ohne Authentifizierung zulässig.
+A model slot may contain `"api_key_env": "STRATA_API_KEY"`. This names only the private
+environment variable, never the key itself. When explicitly specified, the variable
+must be set. Otherwise `LOCAL_MODEL_API_KEY` is used; an empty value is allowed for
+services without authentication.
 
-Jobs desselben Benutzers teilen ihre Modellsperren unabhängig vom Ausgabeordner.
-Standardverzeichnis: `$XDG_CACHE_HOME/audioanalysis/model-locks` beziehungsweise
-`~/.cache/audioanalysis/model-locks`; unter Windows `%LOCALAPPDATA%/audioanalysis/model-locks`.
-`AUDIOANALYSIS_LOCK_DIR` wählt ein anderes gemeinsames lokales Verzeichnis. Alle
-zusammenarbeitenden Prozesse müssen dasselbe Verzeichnis und dieselbe Endpunkt-/
-Modellidentität verwenden. Dies ist keine Sperre zwischen verschiedenen Rechnern.
-Wartende Jobs unterliegen weiterhin ihrem gesamten Job-Zeitlimit.
+Jobs owned by the same user share model locks regardless of output directory. Default
+directory: `$XDG_CACHE_HOME/audioanalysis/model-locks` or
+`~/.cache/audioanalysis/model-locks`; on Windows, `%LOCALAPPDATA%/audioanalysis/model-locks`.
+`AUDIOANALYSIS_LOCK_DIR` selects another shared local directory. All cooperating
+processes must use the same directory and endpoint/model identity. This does not lock
+across different machines. Waiting jobs remain subject to their total job timeout.
 
-Unter macOS verwendet whisper.cpp standardmäßig Flash Attention und die vorhandene
-`ggml-silero-v6.2.0.bin` neben dem ASR-Modell für VAD. `WHISPER_FLASH_ATTN=0` und
-`WHISPER_VAD_MODEL_PATH=` deaktivieren dies ausdrücklich. Ein explizit konfigurierter
-VAD-Pfad muss existieren. ASR-Modellpfade aus der Umgebung haben Vorrang vor Profilpfaden.
+On macOS, whisper.cpp defaults to Flash Attention and the existing
+`ggml-silero-v6.2.0.bin` file beside the ASR model for VAD. `WHISPER_FLASH_ATTN=0` and
+`WHISPER_VAD_MODEL_PATH=` explicitly disable these features. An explicitly configured
+VAD path must exist. Environment ASR-model paths take precedence over profile paths.
 
+## Per-invocation settings
 
-## Einstellungen pro Aufruf
-
-Die CLI lädt Umgebungsdateien am Einstieg und reicht einen unveränderlichen Snapshot
-an die Dienste weiter. Batch und Resume wenden Workflow- und ASR-Einstellungen auf
-diesen Snapshot an; sie verändern keine globale Prozessumgebung. Damit bleiben
-Modellrouting, Zugangsdaten und Feature-Schalter unabhängiger Aufträge getrennt.
-Kindprozesse lösen ihre Eingaben am eigenen Programmeinstieg auf. Interne
-Python-Aufrufe erhalten `RuntimeSettings` und die über `bootstrap.build_services()`
-zusammengestellten Adapter ausdrücklich; alte Modulpfade werden nicht weitergeleitet.
+The CLI loads environment files at the entry point and passes an immutable snapshot
+to services. Batch and resume apply workflow and ASR settings to this snapshot without
+changing the global process environment. This keeps model routing, credentials and
+feature switches separate for independent jobs. Child processes resolve inputs at
+their own entry point. Internal Python calls explicitly receive `RuntimeSettings` and
+the adapters composed by `bootstrap.build_services()`; old module paths are not forwarded.

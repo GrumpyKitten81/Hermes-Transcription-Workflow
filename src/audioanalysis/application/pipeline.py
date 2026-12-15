@@ -189,7 +189,7 @@ def process_file(
             if model_manager is not None
             else None
         )
-        print("\nKorrigiere Transkript mit lokalem LLM...")
+        print("\nCorrecting transcript with local LLM...")
         with collector.step("correct_transcript") as correction_step:
             correction = correct_transcript_file(
                 saved["text_path"],
@@ -209,7 +209,7 @@ def process_file(
                     "llm_calls": collector.llm_call_count_for_step("correct_transcript"),
                 }
             )
-        print(f"Bereinigtes Transkript: {cleaned_path}")
+        print(f"Corrected transcript: {cleaned_path}")
 
         cleaned_text = cleaned_path.read_text(encoding="utf-8")
         evaluations = run_evaluations(

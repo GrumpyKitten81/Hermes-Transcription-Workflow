@@ -171,9 +171,9 @@ def tag_transcript(
 
     partials: list[dict[str, Any]] = []
     for index, chunk in enumerate(chunks, start=1):
-        segment_note = f" (Abschnitt {index} von {len(chunks)})" if len(chunks) > 1 else ""
+        segment_note = f" (segment {index} of {len(chunks)})" if len(chunks) > 1 else ""
         if len(chunks) > 1:
-            print(f"  Verschlagwortung Abschnitt {index}/{len(chunks)}...")
+            print(f"  Tagging segment {index}/{len(chunks)}...")
         user_prompt = _fill(
             config["user_prompt"],
             {**base_values, "segment_note": segment_note, "transcript": chunk},

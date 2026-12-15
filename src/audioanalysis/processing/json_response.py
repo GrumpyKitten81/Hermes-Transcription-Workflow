@@ -119,13 +119,13 @@ def repair_llm_json_text(
     services: Services = DEFAULT_SERVICES,
 ) -> str:
     system_prompt = (
-        "Du korrigierst defektes JSON. Antworte ausschließlich mit gültigem JSON — "
-        "ohne Markdown, ohne Code-Fences, ohne Erklärung."
+        "You repair broken JSON. Respond only with valid JSON — "
+        "no Markdown, code fences or explanation."
     )
     user_prompt = (
-        f"Parse-Fehler: {error}\n\n"
-        "Korrigiere das folgende JSON so, dass es gültig ist. "
-        "Behalte die Struktur und Inhalte bei.\n\n"
+        f"Parse error: {error}\n\n"
+        "Repair the following JSON so that it is valid. "
+        "Preserve its structure and contents.\n\n"
         f"{raw_text.strip()}"
     )
     return services.text.complete_json(

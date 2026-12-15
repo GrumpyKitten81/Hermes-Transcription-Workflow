@@ -54,17 +54,17 @@ def describe_rest_failure(kind: str, *, settings: RuntimeSettings = DEFAULT_SETT
     worker = worker_label(settings=settings)
     if kind == "timeout":
         return (
-            f"{worker} hat nicht rechtzeitig geantwortet "
-            "(überlastet, hängend oder noch am Laden)."
+            f"{worker} did not respond in time "
+            "(overloaded, stalled or still loading)."
         )
     if kind == "connection_lost":
         return (
-            f"Die Verbindung zu {worker} wurde unerwartet getrennt "
-            "(Prozess abgestürzt, neu gestartet oder Verbindung zurückgesetzt)."
+            f"The connection to {worker} was unexpectedly closed "
+            "(process crashed, restarted or connection reset)."
         )
     if kind == "unreachable":
-        return f"{worker} ist nicht erreichbar."
-    return f"Die Anfrage an {worker} ist fehlgeschlagen."
+        return f"{worker} is unreachable."
+    return f"The request to {worker} failed."
 
 
 def wrap_local_model_request_error(

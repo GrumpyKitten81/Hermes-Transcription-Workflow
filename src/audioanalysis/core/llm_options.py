@@ -26,13 +26,13 @@ def uses_lm_studio_reasoning(*, settings: RuntimeSettings = DEFAULT_SETTINGS) ->
 
 
 def worker_label(*, settings: RuntimeSettings = DEFAULT_SETTINGS) -> str:
-    return "konfigurierter Analyse-Worker"
+    return "configured analysis worker"
 
 
 def worker_recovery_hint() -> str:
     return (
-        "Prüfe, ob der konfigurierte LLM-Server erreichbar und das Modell geladen ist. "
-        "Prüfe Endpunkt und Run-Profil mit: audioanalysis doctor"
+        "Check that the configured LLM server is reachable and the model is loaded. "
+        "Check the endpoint and run profile with: audioanalysis doctor"
     )
 
 

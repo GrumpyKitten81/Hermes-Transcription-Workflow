@@ -46,7 +46,7 @@ def ensure_worker_ready(
         configured_reasoning = None
     model_name = resolved_model
     messages = [
-        {"role": "system", "content": "Antworte nur mit ok."},
+        {"role": "system", "content": "Reply only with ok."},
         {"role": "user", "content": "ok"},
     ]
     completion_kwargs: dict[str, Any] = {
@@ -106,9 +106,9 @@ def ensure_worker_ready(
         raise LocalModelError(
             "\n".join(
                 [
-                    f"{worker_label(settings=settings)} antwortete auf die "
-                    "Verfügbarkeitsprüfung "
-                    "ohne verwertbaren Inhalt.",
+                    f"{worker_label(settings=settings)} returned "
+                    "no usable content "
+                    "during the readiness check.",
                     diagnostics.format_error(
                         RuntimeError(
                             f"Local model {model_name} at "

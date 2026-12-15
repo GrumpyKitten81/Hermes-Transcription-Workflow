@@ -118,13 +118,13 @@ def fetch_lm_studio_context_length(
 
     if last_error is not None:
         raise LocalModelError(
-            "LM Studio Kontextprüfung fehlgeschlagen: Server nicht erreichbar oder "
-            f"Modell-API nicht verfügbar ({diagnostic_url(server_root)}). Ursache: {last_error}"
+            "LM Studio context check failed: server unreachable or "
+            f"model API unavailable ({diagnostic_url(server_root)}). Cause: {last_error}"
         )
 
     raise LocalModelError(
-        f"LM Studio: Kein geladenes Modell für '{resolved_model}' gefunden. "
-        "Lade das konfigurierte Modell in LM Studio und starte den lokalen Server."
+        f"LM Studio: No loaded model found for '{resolved_model}'. "
+        "Load the configured model in LM Studio and start the local server."
     )
 
 
@@ -136,11 +136,11 @@ def verify_lm_studio_context_length(*, settings: RuntimeSettings = DEFAULT_SETTI
     actual = fetch_lm_studio_context_length(settings=settings)
     if actual < required:
         raise LocalModelError(
-            "LM Studio: Die Kontextlänge (KV-Cache) des geladenen Modells ist zu klein.\n"
-            f"  Modell: {local_model_name(settings=settings)}\n"
-            f"  Aktuell: {actual} Tokens\n"
-            f"  Erforderlich: mindestens {required} Tokens\n"
-            "Erhöhe in LM Studio die Context Length für das geladene Modell "
-            f"(z. B. auf {required} oder mehr) und starte den Server neu."
+            "LM Studio: The loaded model context length (KV cache) is too small.\n"
+            f"  Model: {local_model_name(settings=settings)}\n"
+            f"  Current: {actual} tokens\n"
+            f"  Required: at least {required} tokens\n"
+            "Increase Context Length for the loaded model in LM Studio "
+            f"(e.g. to {required} or more) and restart the server."
         )
     return validate_context_length(actual)

@@ -30,10 +30,10 @@ JOUR_FIX_RE = re.compile(
 )
 
 LABEL_LLM_SYSTEM_PROMPT = (
-    "Du vergibst kurze Schlagwörter für Sprachaufnahmen. "
-    "Antworte ausschließlich mit genau einer Zeile: 2–4 deutsche Wörter in kebab-case "
-    "(Bindestriche, Kleinbuchstaben). Kein Englisch, kein JSON, keine Erklärung, "
-    "keine Anführungszeichen, kein Reasoning."
+    "You assign short labels to voice recordings. "
+    "Reply with exactly one line: 2–4 German words in kebab-case "
+    "(hyphens, lowercase). No English, JSON, explanation, "
+    "quotation marks or reasoning."
 )
 
 PURE_KEBAB_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+){0,4}$")
@@ -183,8 +183,8 @@ def infer_label_llm(
         return DEFAULT_PURPOSE_LABEL
 
     user_prompt = (
-        "Leite aus dem folgenden Transkriptausschnitt (Anfang des Gesprächs) "
-        "ein kurzes Schlagwort ab, das den Zweck des Gesprächs beschreibt.\n\n"
+        "From the following transcript excerpt (start of the conversation), derive "
+        "a short label describing the purpose of the conversation.\n\n"
         f"{trimmed}"
     )
     try:

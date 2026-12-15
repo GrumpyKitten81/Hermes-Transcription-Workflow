@@ -45,7 +45,7 @@ def classify_transcript_context(
     prompt_template = config["classification_prompt"]
     prompt = (
         f"{prompt_template.format(context_list=context_list)}\n\n"
-        "Transkript:\n"
+        "Transcript:\n"
         f"{transcript[:12000]}"
     )
     response = services.text.create_response(
@@ -84,9 +84,9 @@ def correct_transcript(
     prompt = (
         f"{config['correction_base_prompt']}\n\n"
         f"{format_context_correction_prompt(context)}\n\n"
-        f"Erkannte Sprache: {language}\n"
-        f"Kontext: {context.label}\n\n"
-        "Transkript:\n"
+        f"Detected language: {language}\n"
+        f"Context: {context.label}\n\n"
+        "Transcript:\n"
         f"{transcript}"
     )
     response = services.text.create_response(

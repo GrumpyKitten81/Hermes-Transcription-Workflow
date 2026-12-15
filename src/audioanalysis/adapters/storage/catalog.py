@@ -262,8 +262,8 @@ def _publish(tmp: Path, path: Path, timeout: float = 20.0) -> None:
         except Exception as exc:  # TimeoutExpired, CalledProcessError
             last_error = exc
     raise RuntimeError(
-        f"Konnte Index nicht veröffentlichen ({path}): {last_error}. "
-        "Wird im nächsten Batch-Lauf erneut versucht."
+        f"Could not publish index ({path}): {last_error}. "
+        "Will retry in the next batch run."
     )
 
 

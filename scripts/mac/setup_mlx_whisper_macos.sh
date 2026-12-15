@@ -24,7 +24,7 @@ fi
 
 export POETRY_VIRTUALENVS_PATH="${POETRY_VIRTUALENVS_PATH:-${PROJECT_ROOT}/.poetry-venvs}"
 
-echo "Installing AudioAnalysis with macOS mlx-whisper dependencies..."
+echo "Installing Hermes-Transcription-Workflow with macOS mlx-whisper dependencies..."
 poetry install --only main --with mac --no-interaction
 
 echo "Verifying mlx-whisper import..."

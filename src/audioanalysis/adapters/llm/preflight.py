@@ -102,10 +102,10 @@ def fetch_lm_studio_models(
 
     if last_error is not None:
         raise LocalModelError(
-            "LM Studio Modellliste nicht erreichbar: "
+            "LM Studio model list unreachable: "
             f"{diagnostic_url(server_root)} ({last_error})"
         )
-    raise LocalModelError("LM Studio Modellliste lieferte keine Einträge.")
+    raise LocalModelError("LM Studio model list returned no entries.")
 
 
 def iter_matching_model_entries(
@@ -204,7 +204,7 @@ def load_lm_studio_model(
         )
     except OpenAIRestError as exc:
         raise LocalModelError(
-            f"LM Studio konnte Modell '{model_key}' nicht laden "
+            f"LM Studio could not load model '{model_key}' "
             f"(context_length={context_length}): {exc}"
         ) from exc
 
@@ -306,7 +306,7 @@ def describe_model_runtime(
         if device_status.lower() != "connected":
             continue
         if any(model_identifiers_match(configured_name, loaded) for loaded in loaded_models):
-            return f"via LM Link auf {device_name}"
+            return f"via LM Link on {device_name}"
 
     for device_name, device_status, loaded_models in link_status.remote_devices:
         if device_status.lower() != "connected":
@@ -337,13 +337,13 @@ def verify_lm_studio_context_for_config(
     )
     if actual < config.min_context_length:
         raise LocalModelError(
-            "LM Studio: Die Kontextlänge (KV-Cache) des geladenen Modells ist zu klein.\n"
+            "LM Studio: The loaded model context length (KV cache) is too small.\n"
             f"  Slot: {config.slot_id}\n"
-            f"  Modell: {config.model}\n"
-            f"  Aktuell: {actual} Tokens\n"
-            f"  Erforderlich: mindestens {config.min_context_length} Tokens\n"
-            "Erhöhe in LM Studio die Context Length für das geladene Modell "
-            f"(z. B. auf {config.min_context_length} oder mehr) und starte den Server neu."
+            f"  Model: {config.model}\n"
+            f"  Current: {actual} tokens\n"
+            f"  Required: at least {config.min_context_length} tokens\n"
+            "Increase Context Length for the loaded model in LM Studio "
+            f"(e.g. to {config.min_context_length} or more) and restart the server."
         )
     return actual
 
@@ -368,12 +368,12 @@ def fetch_openai_compatible_models(
         )
     except OpenAIRestError as exc:
         raise LocalModelError(
-            "OpenAI-kompatibler Server: Modellliste nicht erreichbar " f"({endpoint}/models): {exc}"
+            "OpenAI-compatible server: model list unreachable " f"({endpoint}/models): {exc}"
         ) from exc
     models = _models_from_payload(payload)
     if not models:
         raise LocalModelError(
-            f"OpenAI-kompatibler Server lieferte keine Modelle: {endpoint}/models"
+            f"OpenAI-compatible server returned no models: {endpoint}/models"
         )
     return models
 
@@ -387,9 +387,9 @@ def ensure_openai_compatible_ready_for_config(
     )
     if not iter_matching_model_entries(configured_name, models):
         raise LocalModelError(
-            f"OpenAI-kompatibler Server: Modell '{configured_name}' "
-            f"(Slot '{config.slot_id}') nicht in /models. "
-            "Starte Strata und lade das konfigurierte Modell."
+            f"OpenAI-compatible server: model '{configured_name}' "
+            f"(slot '{config.slot_id}') not found in /models. "
+            "Start Strata and load the configured model."
         )
 
     if should_skip_context_length_check(settings=settings):
@@ -400,8 +400,8 @@ def ensure_openai_compatible_ready_for_config(
         context_length = config.min_context_length
 
     print(
-        f"OpenAI-kompatibel: Slot '{config.slot_id}' ({configured_name}) "
-        f"bereit (Kontext {context_length}).",
+        f"OpenAI-compatible: Slot '{config.slot_id}' ({configured_name}) "
+        f"ready (context {context_length}).",
         flush=True,
     )
     if should_run_worker_probe(settings=settings):
@@ -429,7 +429,7 @@ def ensure_lm_studio_ready_for_config(
         )
         if runtime:
             print(
-                f"LM Studio Modell '{config.slot_id}' aktiv {runtime}.",
+                f"LM Studio model '{config.slot_id}' active {runtime}.",
                 flush=True,
             )
         return verify_lm_studio_context_for_config(
@@ -438,9 +438,9 @@ def ensure_lm_studio_ready_for_config(
 
     if not lm_studio_auto_load_enabled(settings=settings):
         hint = (
-            f"LM Studio: Modell '{configured_name}' (Slot '{config.slot_id}') ist nicht mit "
-            f"mindestens {required_context} Kontext geladen. "
-            "Lade das Modell in LM Studio/LM Link oder setze LM_STUDIO_AUTO_LOAD=1."
+            f"LM Studio: Model '{configured_name}' (slot '{config.slot_id}') is not loaded with "
+            f"at least {required_context} context tokens. "
+            "Load the model in LM Studio/LM Link or set LM_STUDIO_AUTO_LOAD=1."
         )
         if runtime:
             hint += f" ({runtime})"
@@ -449,15 +449,16 @@ def ensure_lm_studio_ready_for_config(
     model_key = resolve_model_key(configured_name, models)
     if not model_key:
         raise LocalModelError(
-            f"LM Studio: Modell '{configured_name}' (Slot '{config.slot_id}') wurde weder lokal "
-            "noch in LM Link gefunden. Installiere das Modell oder verbinde das Remote-Geraet."
+            f"LM Studio: Model '{configured_name}' (slot '{config.slot_id}') "
+            "was found neither locally "
+            "nor in LM Link. Install the model or connect the remote device."
         )
 
     target_context = resolve_target_context_length(configured_name, models, required_context)
     load_hint = f" ({runtime})" if runtime else ""
     print(
-        f"Lade LM-Studio-Modell '{model_key}' (Slot '{config.slot_id}') "
-        f"mit Kontext {target_context}{load_hint}...",
+        f"Loading LM Studio model '{model_key}' (slot '{config.slot_id}') "
+        f"with context {target_context}{load_hint}...",
         flush=True,
     )
     load_lm_studio_model(
@@ -482,14 +483,14 @@ def ensure_lm_studio_ready(*, settings: RuntimeSettings = DEFAULT_SETTINGS) -> i
         if should_run_worker_probe(settings=settings):
             ensure_local_worker_ready(settings=settings)
         if runtime:
-            print(f"LM Studio Modell aktiv {runtime}.", flush=True)
+            print(f"LM Studio model active {runtime}.", flush=True)
         return actual
 
     if not lm_studio_auto_load_enabled(settings=settings):
         hint = (
-            f"LM Studio: Modell '{configured_name}' ist nicht mit mindestens "
-            f"{required_context} Kontext geladen. "
-            "Lade das Modell in LM Studio/LM Link oder setze LM_STUDIO_AUTO_LOAD=1."
+            f"LM Studio: Model '{configured_name}' is not loaded with at least "
+            f"{required_context} context tokens. "
+            "Load the model in LM Studio/LM Link or set LM_STUDIO_AUTO_LOAD=1."
         )
         if runtime:
             hint += f" ({runtime})"
@@ -498,14 +499,14 @@ def ensure_lm_studio_ready(*, settings: RuntimeSettings = DEFAULT_SETTINGS) -> i
     model_key = resolve_model_key(configured_name, models)
     if not model_key:
         raise LocalModelError(
-            f"LM Studio: Modell '{configured_name}' wurde weder lokal noch in LM Link gefunden. "
-            "Installiere das Modell oder verbinde das Remote-Geraet."
+            f"LM Studio: Model '{configured_name}' was found neither locally nor in LM Link. "
+            "Install the model or connect the remote device."
         )
 
     target_context = resolve_target_context_length(configured_name, models, required_context)
     load_hint = f" ({runtime})" if runtime else ""
     print(
-        f"Lade LM-Studio-Modell '{model_key}' mit Kontext {target_context}{load_hint}...",
+        f"Loading LM Studio model '{model_key}' with context {target_context}{load_hint}...",
         flush=True,
     )
     load_lm_studio_model(model_key, target_context, settings=settings)

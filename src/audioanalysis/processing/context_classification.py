@@ -62,7 +62,7 @@ def classify_context_local(
     )
     prompt = (
         f"{config['classification_prompt'].format(context_list=build_context_list_for_classification(contexts))}\n\n"
-        "Transkript:\n"
+        "Transcript:\n"
         f"{sample_text}"
     )
     response_text = services.text.complete_text(

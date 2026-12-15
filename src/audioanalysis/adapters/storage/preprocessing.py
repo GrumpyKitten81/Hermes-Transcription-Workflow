@@ -38,6 +38,6 @@ def save_preprocessed_transcript(
 
     warnings = write_correction_review(transcript_path.parent, original_text, structured_cleaned)
     for warning in warnings:
-        print(f"Warnung: Korrektur-Review: {warning}", flush=True)
+        print(f"Warning: correction review: {warning}", flush=True)
 
     return cleaned_path

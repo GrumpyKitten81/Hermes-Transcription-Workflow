@@ -60,7 +60,7 @@ def test_build_topic_classification_prompts_includes_segment_hint():
         template=load_requirements_template(None, settings=capture_settings()),
     )
 
-    assert "Abschnitt 2 von 5" in user_prompt
+    assert "segment 2 of 5" in user_prompt
     assert "Abschnittstext." in user_prompt
 
 

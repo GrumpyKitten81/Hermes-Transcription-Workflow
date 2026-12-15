@@ -26,27 +26,27 @@ from audioanalysis.core.settings import DEFAULT_SETTINGS, RuntimeSettings
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("sources", nargs="+", type=Path, help="Legacy-Ordner oder Batch-ZIPs")
+    parser.add_argument("sources", nargs="+", type=Path, help="Legacy folders or batch ZIPs")
     parser.add_argument(
         "--archive-dir",
         type=Path,
         default=None,
-        help="Archiv-Wurzel (default: $AUDIOANALYSIS_ARCHIVE_DIR)",
+        help="Archive root (default: $AUDIOANALYSIS_ARCHIVE_DIR)",
     )
-    parser.add_argument("--apply", action="store_true", help="Wirklich schreiben (sonst Dry-Run)")
+    parser.add_argument("--apply", action="store_true", help="Write changes (otherwise preview)")
     parser.add_argument(
-        "--overwrite", action="store_true", help="Vorhandene Aufnahme-ZIPs ersetzen"
+        "--overwrite", action="store_true", help="Replace existing recording ZIPs"
     )
     parser.add_argument(
         "--tag",
         action="store_true",
-        help="Fehlende tags.json per LLM nachholen (Run-Profil wie Pipeline)",
+        help="Generate missing tags.json with an LLM (same run profile as the pipeline)",
     )
-    parser.add_argument("--run-profile", type=Path, default=None, help="Run-Profil für --tag")
+    parser.add_argument("--run-profile", type=Path, default=None, help="Run profile for --tag")
     parser.add_argument(
         "--move-legacy",
         action="store_true",
-        help=f"Nach Erfolg Legacy-Ordner/ZIPs nach <archive>/{LEGACY_BACKUP_DIR}/ verschieben",
+        help=f"Move legacy folders/ZIPs to <archive>/{LEGACY_BACKUP_DIR}/ after success",
     )
     return parser.parse_args(argv)
 
@@ -60,7 +60,7 @@ def main(
     args = parse_args(argv)
     archive_dir = resolve_archive_dir(args.archive_dir, settings=settings)
     if archive_dir is None:
-        print("Error: --archive-dir oder AUDIOANALYSIS_ARCHIVE_DIR erforderlich.", file=sys.stderr)
+        print("Error: --archive-dir or AUDIOANALYSIS_ARCHIVE_DIR is required.", file=sys.stderr)
         return 2
     archive_dir = archive_dir.expanduser().resolve()
 
@@ -116,15 +116,15 @@ def main(
                 print(f"  ERROR: {exc}", file=sys.stderr)
 
     print(
-        f"\n{len(runs)} Runs gefunden, {len(planned)} eindeutige Aufnahmen; "
-        f"geschrieben={written} übersprungen={skipped} Fehler={failed}"
+        f"\n{len(runs)} runs found, {len(planned)} unique recordings; "
+        f"written={written} skipped={skipped} errors={failed}"
     )
     if not args.apply:
-        print("Dry-Run: nichts geschrieben. Mit --apply ausführen.")
+        print("Dry run: nothing written. Use --apply to write.")
         return 0
 
     csv_path, _, count = build_index(archive_dir)
-    print(f"Index: {csv_path} ({count} Aufnahmen)")
+    print(f"Index: {csv_path} ({count} recordings)")
 
     if args.move_legacy and failed == 0:
         backup = archive_dir / LEGACY_BACKUP_DIR
@@ -139,5 +139,5 @@ def main(
             destination = backup / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(item), str(destination))
-            print(f"Legacy verschoben: {item} -> {destination}")
+            print(f"Legacy moved: {item} -> {destination}")
     return 1 if failed else 0

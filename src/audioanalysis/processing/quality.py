@@ -547,7 +547,16 @@ def apply_transcript_structure(text: str, *, settings: RuntimeSettings = DEFAULT
     return structure_transcript_paragraphs(text, settings=settings)
 
 
+# Retain German markers for custom prompts and cached outputs from earlier versions.
 CORRECTION_PROMPT_MARKERS: tuple[str, ...] = (
+    "You receive a rough speech transcript",
+    "Typical terms in this context",
+    "Known recognition errors in this context",
+    "Conversation context",
+    "Return continuous prose",
+    "Correct obvious mishearings",
+    "This is segment",
+    "Correct only this segment",
     "Du erhältst ein unsauberes Sprachtranskript",
     "Typische Begriffe in diesem Kontext",
     "Bekannte Falscherkennungen in diesem Kontext",

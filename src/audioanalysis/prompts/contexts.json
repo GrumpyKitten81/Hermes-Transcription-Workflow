@@ -1,12 +1,12 @@
 {
-  "classification_prompt": "Klassifiziere das folgende Sprachtranskript nach seinem inhaltlichen Kontext. Wähle genau eine Kontext-ID aus der Liste unten und gib nur diese ID zurück, ohne weitere Erklärung.\n\nVerfügbare Kontexte:\n{context_list}\n\nWähle \"unklar\" nur, wenn auch nach Entfernen offensichtlicher ASR-Wiederholungsschleifen kein sinnvoller Gesprächsinhalt erkennbar ist und die Transkription insgesamt fehlgeschlagen wirkt.",
-  "correction_base_prompt": "Du erhältst ein unsauberes Sprachtranskript mit vielen Falscherkennungen der Spracherkennung. Bereinige den Text Wort für Wort, sodass er natürlich und verständlich wird.\n\nRegeln:\n- Die Reihenfolge des Eingangstranskripts ist bindend: Satz für Satz und Aussage für Aussage in derselben chronologischen Folge wie im Original. Verschiebe, vertausche, sortiere oder gruppiere nichts um — auch nicht thematisch.\n- Gib den Text als fortlaufenden Fließtext zurück. Strukturiere ihn in kurze Absätze (ca. 3–5 Sätze), getrennt durch eine Leerzeile; Absätze dienen nur der Lesbarkeit und dürfen die Satzreihenfolge nicht verändern.\n- Keine einzelne Zeile über mehrere Sätze hinaus.\n- Keine Zwischentitel, keine Gruppierung, kein Zusammenfassen, keine Stichpunkte, keine Kommentare.\n- Behalte jede verständliche Aussage, Frage und rhetorische Frage bei, auch wenn sie inhaltlich klein, umgangssprachlich oder grammatisch holprig wirkt. Erfinde nichts hinzu und lasse keine verständliche Aussage weg.\n- Behalte die Bedeutung wortgetreu bei: Schwäche oder verstärke weder Negationen noch Gewissheit, Intensität, Wertung oder Unsicherheit einer Aussage.\n- Der Fokus liegt auf der Korrektur von ASR-Erkennungsfehlern (falsche Wörter, Wortbrüche, falsche Wortgrenzen). Verdichte, kürze oder fasse den Inhalt nicht zusammen.\n- Wiederhole keine Sätze oder längeren Passagen, außer die Wiederholung steht bereits im Eingangstranskript. Beim Entfernen einer echten Wiederholung muss die vollständige erste Vorkommnis erhalten bleiben; eigenständige Sätze oder Fragen darin dürfen nicht verloren gehen.\n- Korrigiere offensichtliche Hörfehler, Wortbrüche und falsche Wortgrenzen. Namen und Begriffe darfst du anhand des Gesprächskontexts nur ersetzen, wenn die Zuordnung plausibel gestützt ist; sonst behalte die erkannte Formulierung bei.\n- Kleine Umformulierungen sind erlaubt, wenn aufeinanderfolgende Wörter keinen Sinn ergeben — ändere dann nur die betroffene Textpassage minimal. Wirklich unverständliche oder abgebrochene ASR-Fragmente dürfen ohne Ersatz entfallen, dürfen aber nicht durch Vermutungen ergänzt werden.\n- Behalte die Sprache des Transkripts bei.\n- Gib nur den bereinigten Text zurück, ohne Einleitung oder Erklärung.",
+  "classification_prompt": "Classify the following speech transcript by content context. Choose exactly one context ID from the list below and return only that ID, without explanation.\n\nAvailable contexts:\n{context_list}\n\nChoose \"unklar\" only if no meaningful conversation content remains even after removing obvious ASR repetition loops and transcription appears to have failed overall.",
+  "correction_base_prompt": "You receive a rough speech transcript with many recognition errors. Correct it word by word so that it reads naturally and intelligibly.\n\nRules:\n- The input transcript order is binding: sentence by sentence and statement by statement in the same chronological order as the original. Do not move, swap, sort or regroup anything, including by topic.\n- Return continuous prose. Use short paragraphs (about 3–5 sentences), separated by a blank line; paragraphs are for readability only and must not change sentence order.\n- Do not put more than a few sentences on a single line.\n- No subheadings, grouping, summaries, bullet points or commentary.\n- Preserve every intelligible statement, question and rhetorical question, even if minor, colloquial or grammatically awkward. Invent nothing and omit no intelligible statement.\n- Preserve meaning faithfully: do not weaken or strengthen negation, certainty, intensity, judgment or uncertainty.\n- Focus on correcting ASR recognition errors (wrong words, word fragments, incorrect word boundaries). Do not condense, shorten or summarize content.\n- Do not repeat sentences or longer passages unless the repetition already appears in the input transcript. When removing a true repetition, preserve the complete first occurrence; do not lose distinct sentences or questions within it.\n- Correct obvious mishearings, word fragments and incorrect word boundaries. Replace names and terms using conversation context only when the mapping is plausibly supported; otherwise retain the recognized wording.\n- Minor rephrasing is allowed when consecutive words make no sense; change only the affected passage minimally. Truly unintelligible or incomplete ASR fragments may be omitted without replacement, but must not be completed with guesses.\n- Preserve the transcript language.\n- Return only the corrected text, without introduction or explanation.",
   "contexts": [
     {
       "id": "geschaeftlich_softdev",
-      "label": "Geschäftlich – Softwareentwicklung",
-      "classification_hint": "IT-Meetings, Softwareentwicklung, API, Backend, Frontend, Requirements, Architektur, Sprint und Code Review",
-      "correction_prompt": "Das Gespräch betrifft allgemeine Softwareentwicklung. Korrigiere Fachbegriffe nur, wenn der Zusammenhang die Änderung plausibel stützt.",
+      "label": "Business – software development",
+      "classification_hint": "IT meetings, software development, API, backend, frontend, requirements, architecture, sprint and code review",
+      "correction_prompt": "The conversation concerns general software development. Correct technical terms only when context plausibly supports the change.",
       "terms": [
         "API",
         "Backend",
@@ -19,15 +19,15 @@
     },
     {
       "id": "privat",
-      "label": "Privat – persönliche oder geschäftliche Abstimmung",
-      "classification_hint": "Private und allgemeine Gespräche",
-      "correction_prompt": "Der Kontext ist privat oder allgemein. Korrigiere nur offensichtliche Erkennungsfehler anhand des Satzkontexts.",
+      "label": "Private – personal or business coordination",
+      "classification_hint": "Private and general conversations",
+      "correction_prompt": "The context is private or general. Correct only obvious recognition errors using sentence context.",
       "terms": []
     },
     {
       "id": "unklar",
-      "label": "Unklar – fehlgeschlagene Transkription",
-      "classification_hint": "Zu viele Wortfragmente, kein zusammenhängender Sinn, überwiegend unsinnige Zeichenfolgen",
+      "label": "Unclear – failed transcription",
+      "classification_hint": "Too many word fragments, no coherent meaning, mostly nonsensical strings",
       "is_failure": true
     }
   ]

@@ -1,5 +1,5 @@
 """
-Core transcription utilities for the AudioAnalysis project.
+Core transcription utilities for the Hermes-Transcription-Workflow project.
 """
 
 from __future__ import annotations

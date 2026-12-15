@@ -142,14 +142,14 @@ def analyze_transcript(
         )
 
     print(
-        f"Analysiere Transkript in {len(chunks)} Abschnitten "
+        f"Analyzing transcript in {len(chunks)} segments "
         f"(max. {analysis_chunk_chars(model, settings=settings)} "
-        "Zeichen pro Abschnitt)...",
+        "characters per segment)...",
         flush=True,
     )
     parts: list[str] = []
     for index, chunk in enumerate(chunks, start=1):
-        print(f"  Abschnitt {index}/{len(chunks)}...", flush=True)
+        print(f"  Segment {index}/{len(chunks)}...", flush=True)
         parts.append(
             analyze_transcript_segment(
                 chunk,

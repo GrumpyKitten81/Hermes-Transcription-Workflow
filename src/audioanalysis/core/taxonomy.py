@@ -132,13 +132,13 @@ def build_label_list_for_classification(config: dict[str, Any]) -> str:
             lines.append(f"   {category.description}")
         for label in category.labels:
             lines.append(
-                f"- {label.id}: {label.label} — {label.description} (Ordner: {label.folder})"
+                f"- {label.id}: {label.label} — {label.description} (Folder: {label.folder})"
             )
         lines.append("")
     unknown: FolderLabel = config["unknown"]
     lines.append("## Sonderfall")
     lines.append(
-        f"- {unknown.id}: {unknown.label} — {unknown.description} (Ordner: {unknown.folder})"
+        f"- {unknown.id}: {unknown.label} — {unknown.description} (Folder: {unknown.folder})"
     )
     return "\n".join(lines).strip()
 

@@ -1,9 +1,8 @@
 # Release export manifest
 
-Stand: 2026-12-05. Die Positivliste beschreibt den aktuellen Quellstand der zweiten
-Umbauphase. Für den öffentlichen Export eine frische Historie verwenden; bestehende
-interne Git-Historie, private Betriebsnotizen, Aufnahmen und Laufzeitergebnisse werden
-nicht veröffentlicht. Ignore-Regeln allein sind kein Exportfilter.
+As of 2026-12-16. The allowlist describes the current source tree. Use fresh history
+for public export; existing internal Git history, private operating notes, recordings
+and runtime results are not published. Ignore rules alone are not an export filter.
 
 ## Candidate source files
 
@@ -17,6 +16,7 @@ nicht veröffentlicht. Ignore-Regeln allein sind kein Exportfilter.
 - `README.md`
 - `THIRD_PARTY_NOTICES.md`
 - `docs/architecture.md`
+- `docs/language-review.md`
 - `docs/release/cli-artifacts.md`
 - `docs/release/configuration-data-flows.md`
 - `docs/release/export-manifest.md`
@@ -257,17 +257,17 @@ nicht veröffentlicht. Ignore-Regeln allein sind kein Exportfilter.
 
 ## Tracked but excluded from export
 
-- `.vscode/settings.json` — lokale Editor-/Deploymentkonfiguration.
+- `.vscode/settings.json` — local editor/deployment configuration.
 
 ## Release boundaries
 
-Das Python-Paket enthält die gemeinsame CLI, Ressourcen und unterstützten Backends.
-`scripts/` enthält nur externe Einrichtung und Entwicklungs-/Releaseprüfungen.
-Tests arbeiten mit synthetischen Daten. Hermes nutzt den installierten Jobdienst.
-Interne Pläne und persönliche Betriebsanleitungen liegen unter ignoriertem `.private/`;
-sie dürfen nicht exportiert werden. Entfernte Experimente und alte Einstiegspunkte
-werden nicht ausgeliefert; bestehende Ergebnisarchive und Uploadzustände bleiben lesbar.
+The Python package contains the shared CLI, resources and supported backends.
+`scripts/` contains only external setup and development/release checks. Tests use
+synthetic data. Hermes uses the installed job service. Internal plans and personal
+operating instructions live under ignored `.private/` and must not be exported.
+Removed experiments and old entry points are excluded from delivery; existing result
+archives and upload state remain readable.
 
-Vor Veröffentlichung Quelle, Rechte, neue Historie, Metadaten und Anhänge am endgültigen
-Kandidaten prüfen. Ein sauberer Quellbaum und synthetische Tests ersetzen keine reale
-Geräte-/Modellabnahme. Prüfverfahren: `docs/release/package-verification.md`.
+Before publication, review source, rights, fresh history, metadata and attachments
+against the final candidate. A clean source tree and synthetic tests do not replace
+real device/model acceptance. Procedure: `docs/release/package-verification.md`.

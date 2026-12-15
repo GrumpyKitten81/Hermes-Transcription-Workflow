@@ -369,10 +369,10 @@ def test_complete_text_timeout_includes_diagnostics(monkeypatch):
         )
 
     message = str(exc_info.value)
-    assert "nicht rechtzeitig geantwortet" in message
+    assert "did not respond in time" in message
     assert "timed out after 120s" in message
     assert "operation: correct_transcript" in message
-    assert "Analyse-Worker" in message
+    assert "analysis worker" in message
     assert "total_prompt_chars:" in message
     assert "transcript_chars: 25000" in message
     assert "system_prompt_chars:" in message
@@ -418,7 +418,7 @@ def test_ensure_local_worker_ready_raises_clear_error_on_timeout(monkeypatch):
 
     message = str(exc_info.value)
     assert "operation: probe_local_worker" in message
-    assert "Analyse-Worker" in message
+    assert "analysis worker" in message
 
 
 def test_build_llm_diagnostics_reports_sizes():
@@ -504,7 +504,7 @@ def test_verify_lm_studio_context_length_rejects_small_cache(monkeypatch):
     )
     monkeypatch.delenv("LOCAL_MODEL_SKIP_CONTEXT_CHECK", raising=False)
 
-    with pytest.raises(LocalModelError, match="Kontextlänge"):
+    with pytest.raises(LocalModelError, match="context length"):
         verify_lm_studio_context_length(settings=capture_settings())
 
 

@@ -1,18 +1,18 @@
 ---
 name: audioanalysis-local
-description: Process explicitly supplied recordings through the installed AudioAnalysis CLI and report verified job status.
+description: Process explicitly supplied recordings through the installed Hermes-Transcription-Workflow CLI and report verified job status.
 version: 2.0.0
 license: MIT
 platforms: [macos, windows, linux]
 ---
 
-# AudioAnalysis local processing
+# Hermes-Transcription-Workflow local processing
 
 ## Setup
 
 Copy this skill directory into the selected Hermes profile's skills directory.
-Install AudioAnalysis separately and record the absolute path of its `audioanalysis`
-console command. Supply the approved Run-Profil and ASR executable/model through
+Install Hermes-Transcription-Workflow separately and record the absolute path of its `audioanalysis`
+console command. Supply the approved run profile and ASR executable/model through
 configuration. Providers must be ready; do not install dependencies or alter models
 as part of a recording request.
 

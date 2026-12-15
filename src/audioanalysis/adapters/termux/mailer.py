@@ -68,5 +68,5 @@ def send_mail(
 if __name__ == "__main__":
     send_mail(
         subject="Termux Workflow Test",
-        body="Das ist eine Testmail vom Android-Termux-Workflow.",
+        body="This is a test email from the Android Termux workflow.",
     )

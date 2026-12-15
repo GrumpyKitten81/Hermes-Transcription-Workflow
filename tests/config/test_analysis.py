@@ -40,9 +40,9 @@ def test_build_analysis_prompts_includes_template_and_transcript():
         transcript, template=load_analysis_template(None, settings=capture_settings())
     )
 
-    assert "Extrahiere aus den Transkripten" in system_prompt
-    assert "genau eine Management Summary" in system_prompt
-    assert "Strukturvorlage:" in user_prompt
+    assert "Systematically extract all information" in system_prompt
+    assert "exactly one Management Summary" in system_prompt
+    assert "Structural template:" in user_prompt
     assert "# [Thema 1:" in user_prompt
     assert "# Management Summary" in user_prompt
     assert transcript in user_prompt
@@ -57,7 +57,7 @@ def test_build_analysis_prompts_appends_context_prompt_for_business():
         template=load_analysis_template(None, settings=capture_settings()),
     )
 
-    assert "berufliches Gespräch" in system_prompt
+    assert "professional conversation" in system_prompt
     assert "Management Summary" in system_prompt
 
 
@@ -109,8 +109,8 @@ def test_build_analysis_prompts_adds_segment_hint_for_chunks():
         template=load_analysis_template(None, settings=capture_settings()),
     )
 
-    assert "Abschnitt 2 von 4" in user_prompt
-    assert "Management-Summary" in user_prompt
+    assert "segment 2 of 4" in user_prompt
+    assert "Management Summary" in user_prompt
     assert transcript in user_prompt
 
 
@@ -135,6 +135,6 @@ def test_analyze_transcript_uses_built_prompts(monkeypatch):
     )
 
     assert result == "# Report"
-    assert "Extrahiere aus den Transkripten" in captured["system_prompt"]
+    assert "Systematically extract all information" in captured["system_prompt"]
     assert "Hallo Welt" in captured["user_prompt"]
     assert "# Management Summary" in captured["user_prompt"]

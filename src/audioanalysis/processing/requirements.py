@@ -189,8 +189,8 @@ def _classify_requirement_topics_with_retry(
             raise
         first, second = _split_requirement_chunk_for_retry(transcript)
         print(
-            "    Antwort abgeschnitten; wiederhole den Abschnitt "
-            f"in zwei Teilen ({len(first)} + {len(second)} Zeichen)..."
+            "    Response truncated; retrying segment "
+            f"in two parts ({len(first)} + {len(second)} characters)..."
         )
         config = services.prompts.load_requirements_config(config_path, settings=settings)
         classifications = [
@@ -228,13 +228,13 @@ def classify_requirement_topics(
         model.requirements_chunk_chars() if model else requirements_chunk_chars(settings=settings)
     )
     print(
-        f"Klassifiziere Themen in {len(chunks)} Abschnitten "
-        f"(max. {chunk_limit} Zeichen pro Abschnitt)..."
+        f"Classifying topics in {len(chunks)} segments "
+        f"(max. {chunk_limit} characters per segment)..."
     )
     config = services.prompts.load_requirements_config(config_path, settings=settings)
     classifications: list[dict[str, Any]] = []
     for index, chunk in enumerate(chunks, start=1):
-        print(f"  Abschnitt {index}/{len(chunks)}...")
+        print(f"  Segment {index}/{len(chunks)}...")
         classifications.append(
             _classify_requirement_topics_with_retry(
                 chunk,
@@ -323,8 +323,8 @@ def _extract_requirements_with_retry(
             raise
         first, second = _split_requirement_chunk_for_retry(transcript)
         print(
-            "    Antwort abgeschnitten; wiederhole den Abschnitt "
-            f"in zwei Teilen ({len(first)} + {len(second)} Zeichen)..."
+            "    Response truncated; retrying segment "
+            f"in two parts ({len(first)} + {len(second)} characters)..."
         )
         requirement_lists = [
             _extract_requirements_with_retry(
@@ -372,12 +372,12 @@ def extract_requirements(
         model.requirements_chunk_chars() if model else requirements_chunk_chars(settings=settings)
     )
     print(
-        f"Extrahiere Anforderungen in {len(chunks)} Abschnitten "
-        f"(max. {chunk_limit} Zeichen pro Abschnitt)..."
+        f"Extracting requirements in {len(chunks)} segments "
+        f"(max. {chunk_limit} characters per segment)..."
     )
     requirement_lists: list[list[dict[str, Any]]] = []
     for index, chunk in enumerate(chunks, start=1):
-        print(f"  Abschnitt {index}/{len(chunks)}...")
+        print(f"  Segment {index}/{len(chunks)}...")
         requirement_lists.append(
             _extract_requirements_with_retry(
                 chunk,

@@ -25,7 +25,7 @@ def load_tagging_config(
     try:
         config = json.loads(config_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        raise TaggingError(f"Tagging-Konfiguration nicht lesbar: {config_path}: {exc}") from exc
+        raise TaggingError(f"Cannot read tagging configuration: {config_path}: {exc}") from exc
     for key in ("system_prompt", "user_prompt", "merge_prompt", "example_file"):
         if not str(config.get(key, "")).strip():
             raise TaggingError(f"Tagging-Konfiguration ohne '{key}': {config_path}")
@@ -33,5 +33,5 @@ def load_tagging_config(
     try:
         config["_example"] = example_path.read_text(encoding="utf-8").strip()
     except OSError as exc:
-        raise TaggingError(f"Tagging-Beispiel nicht lesbar: {example_path}: {exc}") from exc
+        raise TaggingError(f"Cannot read tagging example: {example_path}: {exc}") from exc
     return config

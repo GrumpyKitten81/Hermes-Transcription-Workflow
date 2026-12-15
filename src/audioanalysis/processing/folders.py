@@ -211,8 +211,8 @@ def _classify_folders_with_retry(
             raise
         first, second = _split_chunk_for_retry(transcript)
         print(
-            "    Antwort abgeschnitten; wiederhole den Abschnitt "
-            f"in zwei Teilen ({len(first)} + {len(second)} Zeichen)..."
+            "    Response truncated; retrying segment "
+            f"in two parts ({len(first)} + {len(second)} characters)..."
         )
         config = services.prompts.load_folder_taxonomy_config(config_path, settings=settings)
         classifications = [
@@ -256,12 +256,12 @@ def classify_transcript_folders(
 
     chunk_limit = folder_classification_chunk_chars(model, settings=settings)
     print(
-        f"Klassifiziere Zielordner in {len(chunks)} Abschnitten "
-        f"(max. {chunk_limit} Zeichen pro Abschnitt)..."
+        f"Classifying destination folders in {len(chunks)} segments "
+        f"(max. {chunk_limit} characters per segment)..."
     )
     segment_classifications: list[dict[str, Any]] = []
     for index, chunk in enumerate(chunks, start=1):
-        print(f"  Abschnitt {index}/{len(chunks)}...")
+        print(f"  Segment {index}/{len(chunks)}...")
         segment_text = (
             _transcript_for_classification(chunk, settings=settings)
             if not chunking_full_transcript(settings=settings)

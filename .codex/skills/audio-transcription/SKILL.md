@@ -1,9 +1,9 @@
 ---
 name: audio-transcription
-description: Use AudioAnalysis transcription, batch, resume, delivery and Termux workflows; inspect generated reports and troubleshoot ASR, provider and transport failures.
+description: Use Hermes-Transcription-Workflow transcription, batch, resume, delivery and Termux workflows; inspect generated reports and troubleshoot ASR, provider and transport failures.
 ---
 
-# AudioAnalysis workflows
+# Hermes-Transcription-Workflow workflows
 
 Use the installed `audioanalysis` CLI; inside the checkout use `poetry run audioanalysis`.
 Read `docs/release/cli-artifacts.md` for options, status and configuration priority.
@@ -33,7 +33,7 @@ Optional mlx-whisper requires Apple Silicon and separate installation.
 `application.pipeline.process_file` processes one recording; `infrastructure.state`
 and `infrastructure.model_locks` own shared locks/state. Keep behavior in those Python
 services rather than adding standalone scripts. Reports/prompts live under
-`src/audioanalysis/prompts`; model routing belongs in Run-Profil JSON.
+`src/audioanalysis/prompts`; model routing belongs in run-profile JSON.
 
 Results include transcripts, meta.json and execution_report.json. Inspect explicit
 status and artifacts; neither log text nor process exit alone proves a complete job.

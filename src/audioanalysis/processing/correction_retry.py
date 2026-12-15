@@ -85,20 +85,20 @@ def _build_correction_user_prompt(
     else:
         parts.extend([config["correction_base_prompt"], format_context_correction_prompt(context)])
     if conversation_context:
-        parts.append(f"Kontextinformationen zum Gespräch:\n{conversation_context}")
+        parts.append(f"Conversation context:\n{conversation_context}")
     if language:
-        parts.append(f"Erkannte Sprache: {language}")
-    parts.append(f"Kontext: {context.label}")
+        parts.append(f"Detected language: {language}")
+    parts.append(f"Context: {context.label}")
     if segment_index is not None and total_segments is not None:
         parts.append(
-            f"Dies ist Abschnitt {segment_index} von {total_segments}. "
-            "Korrigiere nur diesen Abschnitt; keine Zusammenfassung und keine Übergänge ergänzen. "
-            "Behalte innerhalb dieses Abschnitts die Satzreihenfolge des "
-            "Eingangstranskripts exakt bei."
+            f"This is segment {segment_index} of {total_segments}. "
+            "Correct only this segment; add no summary or transitions. "
+            "Within this segment, preserve the sentence order of the "
+            "input transcript exactly."
         )
     if repetition_retry:
         parts.append(REPETITION_RETRY_INSTRUCTION)
-    parts.append(f"Transkript:\n{transcript}")
+    parts.append(f"Transcript:\n{transcript}")
     return "\n\n".join(parts)
 
 
@@ -255,7 +255,7 @@ def correct_transcript_segment_with_retry(
             config_path,
             segment_index=segment_index,
             total_segments=total_segments,
-            reason="Abschnitt wegen Ausgabelimit halbiert und erneut korrigiert...",
+            reason="Halving segment after output limit and retrying correction...",
             settings=settings,
             services=services,
         )
@@ -270,7 +270,7 @@ def correct_transcript_segment_with_retry(
             config_path,
             segment_index=segment_index,
             total_segments=total_segments,
-            reason="Abschnitt wegen Verkürzung halbiert und erneut korrigiert...",
+            reason="Halving truncated segment and retrying correction...",
             settings=settings,
             services=services,
         )
@@ -329,7 +329,7 @@ def correct_transcript_segment_local(
     )
     if looks_like_correction_prompt_echo(cleaned):
         print(
-            "  Prompt-Echo erkannt, erneuter Versuch mit schlankem Prompt...",
+            "  Prompt echo detected; retrying with a slim prompt...",
             flush=True,
         )
         cleaned = _complete_correction_segment(

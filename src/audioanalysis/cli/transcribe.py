@@ -1,5 +1,5 @@
 """
-CLI entry point for the AudioAnalysis transcription tool.
+CLI entry point for the Hermes-Transcription-Workflow transcription tool.
 """
 
 from __future__ import annotations

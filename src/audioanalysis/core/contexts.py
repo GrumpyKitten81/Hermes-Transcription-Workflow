@@ -79,7 +79,7 @@ def format_context_correction_prompt(context: TranscriptContext) -> str:
     parts = [context.correction_prompt]
     if context.terms:
         term_lines = "\n".join(f"- {term}" for term in context.terms)
-        parts.append(f"Typische Begriffe in diesem Kontext:\n{term_lines}")
+        parts.append(f"Typical terms in this context:\n{term_lines}")
     if context.term_corrections:
         correction_lines = []
         for correction in context.term_corrections:
@@ -88,7 +88,7 @@ def format_context_correction_prompt(context: TranscriptContext) -> str:
                 line = f"{line} ({correction['note']})"
             correction_lines.append(line)
         parts.append(
-            "Bekannte Falscherkennungen in diesem Kontext:\n" + "\n".join(correction_lines)
+            "Known recognition errors in this context:\n" + "\n".join(correction_lines)
         )
     return "\n\n".join(parts)
 

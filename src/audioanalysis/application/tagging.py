@@ -23,10 +23,10 @@ def tag_run_dir(
     """Tag an existing run folder (used by CLI and archive backfill)."""
     cleaned = run_dir / "transcript_bereinigt.txt"
     if not cleaned.is_file():
-        raise TaggingError(f"Kein bereinigtes Transkript in {run_dir}")
+        raise TaggingError(f"No corrected transcript in {run_dir}")
     transcript = cleaned.read_text(encoding="utf-8").strip()
     if not transcript:
-        raise TaggingError(f"Bereinigtes Transkript ist leer: {cleaned}")
+        raise TaggingError(f"Corrected transcript is empty: {cleaned}")
     context = services.storage.read_json(run_dir / "context_classification.json")
     folder = services.storage.read_json(run_dir / "folder_classification.json")
     data = tag_transcript_document(

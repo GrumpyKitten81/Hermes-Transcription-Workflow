@@ -1,5 +1,5 @@
 """
-AudioAnalysis package initialization.
+Hermes-Transcription-Workflow package initialization.
 """
 
 __all__ = ["__version__"]

@@ -163,6 +163,14 @@ def test_looks_like_correction_prompt_echo_detects_prompt_text():
     assert looks_like_correction_prompt_echo(echoed) is True
 
 
+def test_looks_like_correction_prompt_echo_detects_english_prompt_text():
+    echoed = (
+        "You receive a rough speech transcript with many recognition errors.\n"
+        "Typical terms in this context:\n- Software development"
+    )
+    assert looks_like_correction_prompt_echo(echoed) is True
+
+
 def test_looks_like_correction_prompt_echo_accepts_clean_transcript():
     cleaned = "Wir besprechen Aufgabenportal und die Anforderungen für Team-Dashboard."
     assert looks_like_correction_prompt_echo(cleaned) is False

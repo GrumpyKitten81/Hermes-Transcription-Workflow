@@ -20,28 +20,28 @@ def main(
     argv: list[str] | None = None, *, settings: RuntimeSettings = DEFAULT_SETTINGS, services=None
 ) -> int:
     parser = argparse.ArgumentParser(
-        description="Sortiert Pipeline-Runs anhand folder_classification.json in Zielordner."
+        description="Sort pipeline runs into destination folders using folder_classification.json."
     )
     parser.add_argument(
         "output_dir",
         nargs="?",
         default=settings.get("OUTPUT_DIR", "./output"),
-        help="Pipeline-Ausgabeordner (default: OUTPUT_DIR)",
+        help="Pipeline output directory (default: OUTPUT_DIR)",
     )
     parser.add_argument(
         "--target-root",
         required=True,
-        help="Wurzelverzeichnis auf dem Zielsystem (z. B. D:/Transkripte)",
+        help="Root directory on the destination system (e.g. D:/Transkripte)",
     )
     parser.add_argument(
         "--multi",
         action="store_true",
-        help="Alle Kandidaten oberhalb des Kandidaten-Schwellwerts einsortieren (Kopien).",
+        help="File all candidates above the candidate threshold (copies).",
     )
     parser.add_argument(
         "--move",
         action="store_true",
-        help="Runs verschieben statt kopieren (nur bei einem Zielordner pro Run).",
+        help="Move runs instead of copying (only with one destination folder per run).",
     )
     parser.add_argument("--apply", action="store_true", help="Apply changes (default: preview)")
     args = parser.parse_args(argv)
@@ -54,7 +54,7 @@ def main(
 
     runs = discover_runs(output_dir)
     if not runs:
-        print(f"Keine Runs mit {FOLDER_CLASSIFICATION_FILENAME} unter {output_dir}")
+        print(f"No runs with {FOLDER_CLASSIFICATION_FILENAME} under {output_dir}")
         return 0
 
     planned = 0
@@ -64,8 +64,8 @@ def main(
         folders = resolve_target_folders(classification, multi=args.multi)
         if args.move and len(folders) != 1:
             print(
-                f"SKIP move {run_dir.name}: mehrere Zielordner "
-                f"({', '.join(folders)}); nutze --multi ohne --move",
+                f"SKIP move {run_dir.name}: multiple destination folders "
+                f"({', '.join(folders)}); use --multi without --move",
                 file=sys.stderr,
             )
             continue
@@ -83,7 +83,7 @@ def main(
             print(f"{action}: {run_dir} -> {destination}")
 
     if not args.apply:
-        print(f"Geplant: {planned} Ablage(n) aus {len(runs)} Run(s)")
+        print(f"Planned: {planned} placement(s) from {len(runs)} run(s)")
     else:
-        print(f"Fertig: {planned} Ablage(n) aus {len(runs)} Run(s)")
+        print(f"Done: {planned} placement(s) from {len(runs)} run(s)")
     return 0

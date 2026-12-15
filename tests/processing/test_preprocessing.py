@@ -35,13 +35,13 @@ def test_load_context_config_parses_expected_contexts():
 def test_correction_prompt_requires_semantic_fidelity_and_allows_only_unintelligible_omissions():
     prompt = load_context_config(settings=capture_settings())["correction_base_prompt"]
 
-    assert "Reihenfolge des Eingangstranskripts ist bindend" in prompt
-    assert "Verschiebe, vertausche, sortiere oder gruppiere nichts um" in prompt
-    assert "jede verständliche Aussage, Frage und rhetorische Frage" in prompt
-    assert "Negationen noch Gewissheit, Intensität, Wertung oder Unsicherheit" in prompt
-    assert "Namen und Begriffe" in prompt
+    assert "input transcript order is binding" in prompt
+    assert "Do not move, swap, sort or regroup anything" in prompt
+    assert "every intelligible statement, question and rhetorical question" in prompt
+    assert "negation, certainty, intensity, judgment or uncertainty" in prompt
+    assert "names and terms" in prompt
     assert (
-        "Wirklich unverständliche oder abgebrochene ASR-Fragmente dürfen ohne Ersatz entfallen"
+        "Truly unintelligible or incomplete ASR fragments may be omitted without replacement"
         in prompt
     )
 
@@ -98,7 +98,7 @@ def test_correct_transcript_uses_context_prompt(monkeypatch):
     )
 
     assert cleaned == "Bereinigter Text"
-    assert "fortlaufenden Fließtext" in captured["prompt"]
+    assert "continuous prose" in captured["prompt"]
     assert context.correction_prompt in captured["prompt"]
 
 
@@ -109,7 +109,7 @@ def test_format_context_correction_prompt_includes_terms():
     prompt = format_context_correction_prompt(context)
 
     assert context.correction_prompt in prompt
-    assert "Typische Begriffe" in prompt
+    assert "Typical terms" in prompt
     assert "- API" in prompt
     assert "- Backend" in prompt
 
@@ -148,7 +148,7 @@ def test_load_context_config_parses_term_corrections(tmp_path):
     assert context.term_corrections == (
         {"wrong": "Melisse", "correct": "Melissa", "note": "Personenname"},
     )
-    assert "Bekannte Falscherkennungen" in prompt
+    assert "Known recognition errors" in prompt
     assert "- Melisse -> Melissa (Personenname)" in prompt
 
 

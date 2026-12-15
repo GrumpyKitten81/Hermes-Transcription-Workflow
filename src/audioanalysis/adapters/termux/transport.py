@@ -312,7 +312,8 @@ class Notifier:
         except subprocess.TimeoutExpired:
             self._android_disabled = True
             print(
-                f"[AudioAnalysis] termux-notification timed out after {self._timeout}s; "
+                "[Hermes-Transcription-Workflow] termux-notification timed out "
+                f"after {self._timeout}s; "
                 "using console output. Install termux-api (pkg install termux-api) "
                 "and grant notification permission if you want Android notifications.",
                 file=sys.stderr,
@@ -523,7 +524,7 @@ def run_watchdog(
     notifier: Notifier,
     process_fn: Callable[[Path, ProcessedState, Notifier], None],
     scan_existing: bool = False,
-    app_name: str = "AudioAnalysis",
+    app_name: str = "Hermes-Transcription-Workflow",
 ) -> int:
     try:
         from watchdog.events import FileSystemEventHandler

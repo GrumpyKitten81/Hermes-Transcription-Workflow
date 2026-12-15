@@ -56,13 +56,13 @@ def _correct_transcript_chunked(
         )
 
     print(
-        f"Korrigiere Transkript in {len(chunks)} Abschnitten "
-        f"(max. {chunk_size} Zeichen pro Abschnitt)...",
+        f"Correcting transcript in {len(chunks)} segments "
+        f"(max. {chunk_size} characters per segment)...",
         flush=True,
     )
     cleaned_chunks = []
     for index, chunk in enumerate(chunks, start=1):
-        print(f"  Abschnitt {index}/{len(chunks)}...", flush=True)
+        print(f"  Segment {index}/{len(chunks)}...", flush=True)
         cleaned_chunks.append(
             correct_transcript_segment_with_retry(
                 transcript=chunk,
@@ -143,8 +143,8 @@ def correct_transcript_local(
         if reduced_chunk_size >= chunk_size:
             raise
         print(
-            "Gesamtkorrektur wirkt verkürzt; erneuter Versuch mit "
-            f"{reduced_chunk_size} Zeichen pro Abschnitt...",
+            "Full correction appears truncated; retrying with "
+            f"{reduced_chunk_size} characters per segment...",
             flush=True,
         )
         return _correct_transcript_chunked(

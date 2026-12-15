@@ -45,7 +45,7 @@ def test_tag_transcript_chunks_and_merges(monkeypatch):
     def fake_complete(system_prompt, user_prompt, **kwargs):
         calls.append(user_prompt)
         assert kwargs["operation"] == "tag_transcript"
-        if "Abschnitts-Ergebnisse" in user_prompt:
+        if "Segment results" in user_prompt:
             return json.dumps({"tags": {"title": "Gesamt", "keywords": ["x", "y"]}})
         return json.dumps({"tags": {"title": f"Teil {len(calls)}", "keywords": ["x"]}})
 

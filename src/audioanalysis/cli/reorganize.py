@@ -13,13 +13,13 @@ def main(
     argv: list[str] | None = None, *, settings: RuntimeSettings = DEFAULT_SETTINGS, services=None
 ) -> int:
     parser = argparse.ArgumentParser(
-        description="Organisiert flache Pipeline-Ergebnisse in Unterordner pro Aufnahme/Lauf."
+        description="Organize flat pipeline results into subfolders per recording/run."
     )
     parser.add_argument(
         "output_dir",
         nargs="?",
         default=settings.get("OUTPUT_DIR", "./output"),
-        help="Ergebnisordner (default: OUTPUT_DIR oder ./output)",
+        help="Result directory (default: OUTPUT_DIR or ./output)",
     )
     parser.add_argument("--apply", action="store_true", help="Apply changes (default: preview)")
     args = parser.parse_args(argv)

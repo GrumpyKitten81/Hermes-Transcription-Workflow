@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "classification_system_prompt": "Du ordnest bereinigte Gesprächstranskripte Zielordnern relativ zur konfigurierten Ablagewurzel zu. Antworte ausschließlich mit gültigem JSON gemäß der Vorlage, ohne Erklärung.",
-  "classification_prompt": "Ordne das Transkript einem oder mehreren Zielordnern relativ zur konfigurierten Ablagewurzel zu.\n\nVerfügbare Labels:\n{label_list}\n\nGib für jedes Label confidence zwischen 0.0 und 1.0 und eine kurze rationale auf Deutsch an. Verwende nur die angegebenen IDs. Setze unbekannt nur hoch, wenn kein spezifisches Label plausibel ist.\n\nJSON-Vorlage:\n{example}",
+  "classification_system_prompt": "You assign corrected conversation transcripts to destination folders relative to the configured storage root. Respond only with valid JSON following the template, without explanation.",
+  "classification_prompt": "Assign the transcript to one or more destination folders relative to the configured storage root.\n\nAvailable labels:\n{label_list}\n\nGive each label confidence between 0.0 and 1.0 and a short rationale in German. Use only the specified IDs. Give unbekannt a high score only if no specific label is plausible.\n\nJSON template:\n{example}",
   "example_file": "folder_taxonomy.example.json",
   "min_primary_confidence": 0.65,
   "min_candidate_confidence": 0.35,
@@ -9,19 +9,19 @@
   "categories": [
     {
       "id": "projekte",
-      "label": "Projekte",
-      "description": "Projekte",
+      "label": "Projects",
+      "description": "Projects",
       "labels": [
         {
           "id": "projekt_alpha",
-          "label": "Projekt Alpha",
-          "description": "Gespräche zu Projekt Alpha",
+          "label": "Project Alpha",
+          "description": "Conversations about Project Alpha",
           "folder": "Projekte/Projekt-Alpha"
         },
         {
           "id": "projekt_beta",
-          "label": "Projekt Beta",
-          "description": "Gespräche zu Projekt Beta",
+          "label": "Project Beta",
+          "description": "Conversations about Project Beta",
           "folder": "Projekte/Projekt-Beta"
         }
       ]
@@ -34,32 +34,32 @@
         {
           "id": "team_daily",
           "label": "Team Daily",
-          "description": "Tägliche Teamabstimmung",
+          "description": "Daily team coordination",
           "folder": "Meetings/Daily"
         },
         {
           "id": "team_refinement",
           "label": "Team Refinement",
-          "description": "Verfeinerung des Backlogs",
+          "description": "Backlog refinement",
           "folder": "Meetings/Refinement"
         },
         {
           "id": "team_planung",
-          "label": "Team Planung",
-          "description": "Planung im Team",
+          "label": "Team Planning",
+          "description": "Team planning",
           "folder": "Meetings/Planung"
         }
       ]
     },
     {
       "id": "privat",
-      "label": "Privat",
-      "description": "Privat",
+      "label": "Private",
+      "description": "Private",
       "labels": [
         {
           "id": "privat_allgemein",
-          "label": "Privat allgemein",
-          "description": "Private Gespräche",
+          "label": "General private conversations",
+          "description": "Private conversations",
           "folder": "Privat/Allgemein"
         }
       ]
@@ -67,8 +67,8 @@
   ],
   "unknown": {
     "id": "unbekannt",
-    "label": "Unbekannt",
-    "description": "Kein passender Zielordner",
+    "label": "Unknown",
+    "description": "No matching destination folder",
     "folder": "_unbekannt"
   }
 }
