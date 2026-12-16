@@ -264,6 +264,20 @@ and runtime results are not published. Ignore rules alone are not an export filt
 - `docs/release/v0.1.0.md`
 - `docs/release/security-review.md`
 
+- `CONTRIBUTING.md`
+- `CODE_OF_CONDUCT.md`
+- `CHANGELOG.md`
+- `.github/ISSUE_TEMPLATE/bug_report.yml`
+- `.github/ISSUE_TEMPLATE/feature_request.yml`
+- `.github/ISSUE_TEMPLATE/config.yml`
+- `.github/pull_request_template.md`
+- `docs/quickstarts/core.md`
+- `docs/quickstarts/hermes.md`
+- `docs/quickstarts/termux.md`
+- `docs/support.md`
+- `examples/offline-demo/README.md`
+- `examples/offline-demo/run_demo.py`
+
 ## Tracked but excluded from export
 
 - `.vscode/settings.json` — local editor/deployment configuration.

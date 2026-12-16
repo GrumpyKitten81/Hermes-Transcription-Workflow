@@ -1,0 +1,48 @@
+name: Bug report
+description: Report reproducible incorrect behavior using redacted, synthetic examples.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include credentials, .env files, private recordings/transcripts or unreviewed logs. Use the private Security tab for vulnerabilities."
+  - type: input
+    id: version
+    attributes:
+      label: Installed version
+      description: "Use python -m pip show audioanalysis in the active environment; include a commit for checkout installs."
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and Python version
+      placeholder: "macOS / Windows / Linux / Termux; Python version"
+    validations:
+      required: true
+  - type: input
+    id: profile
+    attributes:
+      label: Backend and profile
+      description: "Backend, ASR engine and profile name; no API keys or private endpoint URLs."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: "Exact command and synthetic input description, with private paths redacted."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted diagnostic excerpt
+      description: "Relevant status/error only; omit secrets, recording content and personal data."
+      render: text

@@ -182,7 +182,7 @@ def process_file(
         }
         transcription_details = json.loads(saved["json_path"].read_text(encoding="utf-8"))
         collector.set_asr(_asr_details_from_transcript(transcription_details))
-        print(f"Ablage: {layout.run_dir}")
+        print(f"Output folder: {layout.run_dir}")
 
         correction_model = (
             model_manager.model_for_step("correct_transcript")

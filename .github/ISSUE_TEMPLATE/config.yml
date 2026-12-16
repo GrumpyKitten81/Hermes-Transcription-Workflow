@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private vulnerability report
+    url: https://github.com/GrumpyKitten81/Hermes-Transcription-Workflow/security/advisories/new
+    about: Do not disclose vulnerabilities, credentials or private data in public issues.
