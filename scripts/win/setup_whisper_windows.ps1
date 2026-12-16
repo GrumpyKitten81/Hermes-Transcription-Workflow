@@ -3,7 +3,6 @@
 $ErrorActionPreference = "Stop"
 
 $WhisperHome = if ($env:WHISPER_HOME) { $env:WHISPER_HOME } else { "C:\Local\_Tools\whisper.cpp" }
-$GgmlModels = @("ggml-large-v3.bin", "ggml-large-v3-turbo.bin")
 $VadModel = "ggml-silero-v6.2.0.bin"
 
 function Assert-Prerequisite($Name, $Check, $InstallHint) {
@@ -28,13 +27,11 @@ if (-not $Cmake) {
 }
 Assert-Prerequisite "cmake" { Test-Path $Cmake } "winget install Kitware.CMake"
 
-if (-not (Test-Path "$WhisperHome\.git")) {
-    Write-Host "Cloning whisper.cpp into $WhisperHome..."
-    git clone --depth 1 https://github.com/ggml-org/whisper.cpp.git $WhisperHome
-} else {
-    Write-Host "Updating whisper.cpp at $WhisperHome..."
-    git -C $WhisperHome pull --ff-only
-}
+# Python is also required by the installed audioanalysis CLI.
+Assert-Prerequisite "Python" { Get-Command python -ErrorAction SilentlyContinue } "winget install Python.Python.3.12"
+& python "$PSScriptRoot/../install/whisper_assets.py" --home $WhisperHome `
+    --model ggml-large-v3.bin --model ggml-large-v3-turbo.bin --model $VadModel
+if ($LASTEXITCODE -ne 0) { Write-Error "Pinned source/model verification failed" }
 
 Write-Host "Building whisper-cli with Vulkan..."
 & $Cmake -S $WhisperHome -B "$WhisperHome\build" -DGGML_VULKAN=1
@@ -44,23 +41,6 @@ if ($LASTEXITCODE -ne 0) { Write-Error "cmake build failed" }
 
 $CliPath = "$WhisperHome\build\bin\Release\whisper-cli.exe"
 if (-not (Test-Path $CliPath)) { Write-Error "whisper-cli not found at $CliPath" }
-
-$downloads = @{}
-foreach ($model in $GgmlModels) {
-    $downloads[$model] = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/$model"
-}
-$downloads[$VadModel] = "https://huggingface.co/ggml-org/whisper-vad/resolve/main/$VadModel"
-
-foreach ($entry in $downloads.GetEnumerator()) {
-    $target = "$WhisperHome\models\$($entry.Key)"
-    if (Test-Path $target) {
-        Write-Host "Model already present: $($entry.Key)"
-        continue
-    }
-    Write-Host "Downloading $($entry.Key)..."
-    curl.exe -L --fail -C - -o $target $entry.Value
-    if ($LASTEXITCODE -ne 0) { Write-Error "Download failed: $($entry.Value)" }
-}
 
 Write-Host "Running smoke test..."
 & $CliPath --help *> $null

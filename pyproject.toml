@@ -27,7 +27,7 @@ optional = true
 mlx-whisper = { version = "^0.4.3", markers = "sys_platform == 'darwin'" }
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^7.4.0"
+pytest = "^9.0.3"
 ruff = "^0.6.9"
 mypy = "^1.11.2"
 detect-secrets = "1.5.0"

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "LM Link multi-model profile: Gemma (correction), Hermes (light JSON steps), Qwen Splash (analysis/requirements).",
+  "description": "LM Link multi-model profile: Gemma (correction), Hermes (light JSON steps), Qwen (analysis/requirements).",
   "provider": "lm_studio",
   "asr": {
     "engine": "whisper_cpp",
@@ -27,7 +27,7 @@
       "device": "local"
     },
     "remote_qwen": {
-      "model": "qwen3.8-27b-splash",
+      "model": "qwen/qwen3.8-27b",
       "base_url": "http://127.0.0.1:1234/v1",
       "min_context_length": 125000,
       "max_tokens": 50000,

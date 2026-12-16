@@ -14,15 +14,9 @@ echo "Installing build dependencies..."
 pkg update -y
 pkg install -y git cmake clang make ffmpeg curl
 
-if [ ! -d "${WHISPER_HOME}/.git" ]; then
-  echo "Cloning whisper.cpp into ${WHISPER_HOME}..."
-  git clone --depth 1 https://github.com/ggml-org/whisper.cpp.git "${WHISPER_HOME}"
-else
-  echo "whisper.cpp already present at ${WHISPER_HOME}"
-fi
-
-echo "Downloading ggml-${MODEL_NAME} model..."
-bash "${WHISPER_HOME}/models/download-ggml-model.sh" "${MODEL_NAME}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+python "${SCRIPT_DIR}/../install/whisper_assets.py" --home "${WHISPER_HOME}" \
+  --model "ggml-${MODEL_NAME}.bin"
 
 echo "Building whisper-cli..."
 cmake -S "${WHISPER_HOME}" -B "${WHISPER_HOME}/build" -DGGML_NO_OPENMP=ON

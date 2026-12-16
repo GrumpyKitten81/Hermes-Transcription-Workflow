@@ -35,7 +35,7 @@ cards (Hugging Face API) and PyPI metadata as of that date. Status terminology:
 | qwen/qwen3.8-27b | Run profiles | qwen on Hugging Face | Apache-2.0 (model cards) | Runtime/operational reference; not bundled | verified; check specific local quantizations of unresolved revision for each deployment |
 | hermes-3-llama-3.1-8b | Profiles, documentation | [NousResearch/Hermes-3-Llama-3.1-8B](https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B) | Llama 3.1 Community License (Meta base model) | Operational reference; not bundled | verified for original variant; local quantizations: unresolved |
 | google/gemma-4-26b-a4b-qat | Profiles, scripts, documentation | Google Gemma (gated on Hugging Face) | Gemma Terms of Use (individual terms; gated model card, no open license tag) | Operational reference; not bundled | unresolved: accept/review Google's terms |
-| qwen3.8-27b-splash; qwen3.8-flash-next-iq3_s | Run profiles | Local deployment, upstream unidentified | unknown | Operational reference | unresolved: identify or remove before publication/bundling |
+| Historical local quantization labels (removed from maintained profiles) | Run profiles | Local deployment, upstream unidentified | unknown | Operational reference | removed from maintained profiles before the preview; historical references remain in this inventory |
 | LM Studio, lms, LM Link | README, `src/audioanalysis/adapters/llm/preflight.py` | lmstudio.ai | Proprietary EULA | Setup/external local service; not bundled | verified (identity); EULA applies to use |
 | OpenAI (gpt-4o-transcribe, gpt-4o-mini, gpt-5.x) | `src/audioanalysis/infrastructure/http.py`, profiles, scripts | api.openai.com | Terms of service (no weights or model redistribution) | External service | verified (identity); service terms apply |
 | FFmpeg / ffprobe | `src/audioanalysis/infrastructure/ffmpeg.py`, setup scripts | System package or [ffmpeg.org](https://ffmpeg.org/legal.html) | LGPL/GPL depending on build configuration | Setup; bundle fallback in code, bundle not tracked | verified; check component obligations if bundling |
@@ -51,19 +51,26 @@ nvidia-nvshmem-cu13), which never become part of the macOS distribution. `triton
 MIT-licensed. According to `pip list`, the isolated base installation has only
 python-dotenv and watchdog as package dependencies (BSD-3-Clause and Apache-2.0 per
 upstream); `scripts/release/check_pkg_termux.py` provides reproducible evidence.
-Setup checkouts use moving revisions; pin revisions by SHA for each deployment.
+The maintained whisper.cpp setup now pins source commit and model revisions/checksums
+in `scripts/install/whisper-assets.json`. Other OS packages use platform package managers.
+The original table is historical license evidence, not a current security assessment.
 
 After each lock update, regenerate the table with
 `poetry run python scripts/release/gen_license_inventory.py` and replace the Python
 dependencies section. Verify `unresolved (review PyPI text)` entries against upstream
 repositories (e.g. scipy → BSD-3-Clause, detect-secrets → Apache-2.0, cuda-toolkit → NVIDIA terms).
 
-## Python dependencies (poetry.lock, as of 2026-12-03)
+## Python dependencies
+
+Original inventory: 2026-12-03. Security refresh on 2026-12-16 updated certifi and pytest
+and added pytest's Pygments dependency (BSD-2-Clause per upstream package metadata).
+Other historical entries retain their original license-review status.
+
 
 | Package | Version | Group | License (PyPI metadata) |
 | --- | --- | --- | --- |
 | anyio | 4.15.1 | mac | MIT |
-| certifi | 2026.7.22 | dev,mac | MPL-2.0 |
+| certifi | 2026.11.20 | dev,mac | MPL-2.0 |
 | charset-normalizer | 3.5.2 | dev,mac | MIT |
 | click | 8.5.0 | mac | BSD-3-Clause |
 | colorama | 0.4.6 | dev,mac | unresolved (review PyPI text) |
@@ -106,7 +113,8 @@ repositories (e.g. scipy → BSD-3-Clause, detect-secrets → Apache-2.0, cuda-t
 | packaging | 26.2 | dev,mac | Apache-2.0 OR BSD-2-Clause |
 | pathspec | 1.1.1 | dev | unresolved (review PyPI text) |
 | pluggy | 1.6.0 | dev | MIT |
-| pytest | 7.4.4 | dev | MIT |
+| pytest | 9.2.0 | dev | MIT |
+| pygments | 2.21.0 | dev | BSD-2-Clause |
 | python-dotenv | 1.2.2 | main | BSD-3-Clause |
 | pyyaml | 6.0.3 | dev,mac | MIT |
 | regex | 2026.9.29 | mac | Apache-2.0 AND CNRI-Python |

@@ -21,7 +21,7 @@ sudo apt-get install -y build-essential cmake git curl ffmpeg python3 python3-ve
 
 export PATH="${PATH}:${HOME}/.local/bin"
 if ! command -v poetry >/dev/null 2>&1; then
-  pipx install poetry
+  pipx install poetry==2.4.1
 fi
 cd "${PROJECT_ROOT}"
 poetry install
@@ -31,11 +31,8 @@ WHISPER_CLI_PATH="${WHISPER_HOME}/build/bin/whisper-cli"
 MODEL_DIR="${WHISPER_HOME}/models"
 VAD_MODEL="ggml-silero-v6.2.0.bin"
 
-if [ ! -d "${WHISPER_HOME}/.git" ]; then
-  git clone --depth 1 https://github.com/ggml-org/whisper.cpp.git "${WHISPER_HOME}"
-else
-  git -C "${WHISPER_HOME}" pull --ff-only
-fi
+python3 "${PROJECT_ROOT}/scripts/install/whisper_assets.py" --home "${WHISPER_HOME}" \
+  --model ggml-large-v3-turbo.bin --model "${VAD_MODEL}"
 
 cmake -S "${WHISPER_HOME}" -B "${WHISPER_HOME}/build" \
   -DGGML_CPU=ON -DGGML_CUDA=OFF -DGGML_VULKAN=OFF -DGGML_OPENCL=OFF \
@@ -45,16 +42,6 @@ cmake --build "${WHISPER_HOME}/build" --parallel
 if [ ! -x "${WHISPER_CLI_PATH}" ]; then
   echo "ERROR: whisper-cli not found at ${WHISPER_CLI_PATH}." >&2
   exit 1
-fi
-
-mkdir -p "${MODEL_DIR}"
-"${WHISPER_HOME}/models/download-ggml-model.sh" large-v3-turbo
-
-if [ ! -f "${MODEL_DIR}/${VAD_MODEL}" ]; then
-  curl --fail --location --continue-at - \
-    --output "${MODEL_DIR}/${VAD_MODEL}.part" \
-    "https://huggingface.co/ggml-org/whisper-vad/resolve/main/${VAD_MODEL}"
-  mv "${MODEL_DIR}/${VAD_MODEL}.part" "${MODEL_DIR}/${VAD_MODEL}"
 fi
 
 echo "Testing Whisper Turbo and Silero VAD on CPU..."

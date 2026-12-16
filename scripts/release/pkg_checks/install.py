@@ -30,6 +30,7 @@ def check(distribution, work, scripts, mac_version=None):
     env.pop("PYTHONPATH", None)
     env.pop("PYTHONHOME", None)
     env["PYTHONUTF8"] = "1"
+    run([str(python), "-I", "-m", "pip", "install", "--upgrade", "pip>=26.2"], cwd=work, env=env)
     install = [str(python), "-I", "-m", "pip", "install", "--no-cache-dir"]
     if distribution.suffix != ".whl":
         install.append("--use-pep517")

@@ -7,6 +7,9 @@ verified upload and optional analysis; Hermes uses the same job management.
 Add evaluations through prompt configuration or Python modules and cascade them
 through named dependencies: [Extend evaluations](docs/evaluations.md).
 
+The initial [v0.1.0 preview](docs/release/v0.1.0.md) is experimental. Platform CI is
+synthetic; real device/model acceptance and production readiness are not claimed.
+
 ## Installation
 
 Install Python 3.10 or later, then install the release wheel in a virtual environment:
@@ -14,6 +17,7 @@ Install Python 3.10 or later, then install the release wheel in a virtual enviro
 ```sh
 python -m venv .venv
 # Activate the environment, then:
+python -m pip install --upgrade "pip>=26.2"
 python -m pip install /path/to/audioanalysis-0.1.0-py3-none-any.whl
 audioanalysis --help
 ```

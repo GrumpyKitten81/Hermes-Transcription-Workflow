@@ -16,7 +16,7 @@ def test_ubuntu_setup_builds_cpu_and_checks_models(tmp_path, download_fails, roo
     command_stub.chmod(0o755)
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    for command in ("sudo", "git", "cmake", "curl", "poetry", "id"):
+    for command in ("sudo", "git", "cmake", "curl", "poetry", "id", "python3"):
         (bin_dir / command).symlink_to(command_stub)
     log = tmp_path / "setup.log"
     whisper_home = tmp_path / "whisper"
@@ -38,14 +38,14 @@ def test_ubuntu_setup_builds_cpu_and_checks_models(tmp_path, download_fails, roo
         return
     assert "sudo apt-get install -y build-essential cmake" in calls
     assert "poetry install" in calls
-    assert "-DGGML_CUDA=OFF" in calls
-    assert "-DGGML_VULKAN=OFF" in calls
-    assert "download-ggml-model.sh large-v3-turbo" in calls
+    assert "whisper_assets.py --home" in calls
     assert "nvcc" not in calls
     if download_fails:
         assert result.returncode == 33
         assert "whisper-cli --no-gpu" not in calls
         return
+    assert "-DGGML_CUDA=OFF" in calls
+    assert "-DGGML_VULKAN=OFF" in calls
     assert result.returncode == 0, result.stderr
     assert "whisper-cli --no-gpu" in calls
     assert "--vad -vm" in calls
@@ -54,6 +54,6 @@ def test_ubuntu_setup_builds_cpu_and_checks_models(tmp_path, download_fails, roo
     log.write_text("")
     subprocess.run(["bash", str(script)], env=env, check=True, capture_output=True, text=True)
     calls = log.read_text()
-    assert "pull --ff-only" in calls
+    assert "whisper_assets.py --home" in calls
     assert not any(line.startswith("curl ") for line in calls.splitlines())
     assert "whisper-cli --no-gpu" in calls

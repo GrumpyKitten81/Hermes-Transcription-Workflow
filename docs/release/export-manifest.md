@@ -255,6 +255,15 @@ and runtime results are not published. Ignore rules alone are not an export filt
 - `src/audioanalysis/core/evaluations.py`
 - `tests/application/test_evaluations.py`
 
+- `SECURITY.md`
+- `.github/dependabot.yml`
+- `.github/workflows/codeql.yml`
+- `scripts/install/whisper_assets.py`
+- `scripts/install/whisper-assets.json`
+- `tests/release/test_whisper_assets.py`
+- `docs/release/v0.1.0.md`
+- `docs/release/security-review.md`
+
 ## Tracked but excluded from export
 
 - `.vscode/settings.json` — local editor/deployment configuration.

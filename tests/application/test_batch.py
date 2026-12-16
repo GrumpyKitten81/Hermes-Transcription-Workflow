@@ -371,3 +371,33 @@ def test_zip_rejects_original_backslash_after_platform_normalization(tmp_path, m
     with pytest.raises(ValueError, match="Unsafe"):
         extract_zip(archive, tmp_path / "stage")
     assert not (tmp_path / "stage").exists()
+
+
+def test_zip_rejects_excess_entries_and_existing_symlink_parent(tmp_path):
+    archive = tmp_path / "recordings.zip"
+    with zipfile.ZipFile(archive, "w") as output:
+        output.writestr("nested/audio.wav", b"audio")
+    stage = tmp_path / "stage"
+    with pytest.raises(ValueError, match="entry count"):
+        extract_zip(archive, stage, max_files=0)
+    stage.mkdir()
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    try:
+        (stage / "nested").symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("Creating directory symlinks requires privileges on this platform")
+    with pytest.raises(ValueError, match="Unsafe ZIP"):
+        extract_zip(archive, stage)
+    assert list(outside.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "name", ["nested/audio.wav:stream", "nested./audio.wav", "NUL.wav", "nested/COM1.wav"]
+)
+def test_zip_rejects_ambiguous_windows_paths(tmp_path, name):
+    archive = tmp_path / "recordings.zip"
+    with zipfile.ZipFile(archive, "w") as output:
+        output.writestr(name, b"audio")
+    with pytest.raises(ValueError, match="Unsafe ZIP"):
+        extract_zip(archive, tmp_path / "stage")

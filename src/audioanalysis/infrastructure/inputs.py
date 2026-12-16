@@ -12,10 +12,14 @@ from pathlib import Path, PurePosixPath
 AUDIO_EXTENSIONS = {".mp3", ".m4a", ".mp4", ".wav", ".flac", ".ogg", ".opus", ".aac"}
 
 
-def extract_zip(source: Path, target: Path, *, max_bytes: int = 100 * 1024**3) -> None:
+def extract_zip(
+    source: Path, target: Path, *, max_bytes: int = 100 * 1024**3, max_files: int = 10000
+) -> None:
     """Reject traversal, links, duplicate paths and oversized archives before writing."""
     target = target.resolve()
     with zipfile.ZipFile(source) as archive:
+        if len(archive.infolist()) > max_files:
+            raise ValueError("ZIP exceeds the entry count limit")
         names = set()
         total = 0
         for entry in archive.infolist():
@@ -29,6 +33,16 @@ def extract_zip(source: Path, target: Path, *, max_bytes: int = 100 * 1024**3) -
                 or re.match(r"^[A-Za-z]:", original_name)
                 or stat.S_ISLNK(mode)
                 or "\x00" in original_name
+                or any(":" in part or part.endswith((".", " ")) for part in path.parts)
+                or any(
+                    part.split(".")[0].upper() in {
+                        "CON", "PRN", "AUX", "NUL",
+                        *(f"COM{i}" for i in range(1, 10)),
+                        *(f"LPT{i}" for i in range(1, 10)),
+                    }
+                    for part in path.parts
+                )
+                or not (target / entry.filename).resolve().is_relative_to(target)
             ):
                 raise ValueError(f"Unsafe ZIP member: {entry.filename}")
             name = path.as_posix().casefold()

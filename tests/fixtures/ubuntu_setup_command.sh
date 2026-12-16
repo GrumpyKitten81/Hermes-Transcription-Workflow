@@ -10,12 +10,12 @@ case "${command_name}" in
   id)
     printf '%s\n' "${SETUP_TEST_UID:-1000}"
     ;;
-  git)
-    if [ "$1" = clone ]; then
-      mkdir -p "${WHISPER_HOME}/.git" "${WHISPER_HOME}/models" "${WHISPER_HOME}/samples"
-      touch "${WHISPER_HOME}/samples/jfk.wav"
-      ln -s "$(readlink -f "$0")" "${WHISPER_HOME}/models/download-ggml-model.sh"
-    fi
+  python3)
+    if [ "${SETUP_TEST_FAIL_DOWNLOAD:-0}" = 1 ]; then exit 33; fi
+    mkdir -p "${WHISPER_HOME}/models" "${WHISPER_HOME}/samples"
+    touch "${WHISPER_HOME}/samples/jfk.wav"
+    touch "${WHISPER_HOME}/models/ggml-large-v3-turbo.bin"
+    touch "${WHISPER_HOME}/models/ggml-silero-v6.2.0.bin"
     ;;
   cmake)
     if [ "$1" = --build ]; then
