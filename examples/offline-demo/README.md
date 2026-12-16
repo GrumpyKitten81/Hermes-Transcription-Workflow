@@ -20,9 +20,9 @@ The harness invokes the installed CLI's Python entry point using explicit fixtur
 service adapters; normal CLI invocations never enable these adapters. The real
 application orchestrates correction, analysis, metadata/artifact writing and local
 batch delivery. It receives predetermined ASR text and LLM responses. The harness
-supplies an immutable empty/private-independent settings snapshot and disables remote
-delivery, folder classification, tagging, topics and requirements. It accepts no real
-input path and refuses to reuse an output directory.
+supplies an immutable settings snapshot independent of the user's environment, plus an
+explicitly labeled placeholder file for model metadata. It disables remote delivery,
+folder classification, tagging, topics and requirements. It accepts no real input path and refuses to reuse an output directory.
 
 No network provider, credentials, model download or paid request is needed. The
 configured `127.0.0.1:9` model endpoint is a non-serving fixture label, never contacted.

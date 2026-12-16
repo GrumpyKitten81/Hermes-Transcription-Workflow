@@ -48,6 +48,7 @@ class FixtureRouter:
 
 def run(output):
     # Never read real inputs, process .env settings or reuse a previous result directory.
+    print("OFFLINE FIXTURE DEMO: generated tone and predetermined text; no model inference.")
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     audio = output / "synthetic-tone.wav"
@@ -59,11 +60,14 @@ def run(output):
                 for i in range(8000)
             )
         )
+    model_fixture = output / "synthetic-model.fixture"
+    model_fixture.write_text("Synthetic metadata placeholder; not model weights.\n")
     profile = output / "fixture-profile.json"
     profile.write_text(
         json.dumps(
             {
                 "version": 1,
+                "asr": {"engine": "whisper_cpp"},
                 "provider": "openai_compatible",
                 "models": {
                     "fixture": {
@@ -111,7 +115,7 @@ def run(output):
             services.audio,
             configure_ffmpeg=lambda *a, **k: True,
             resolve_whisper_cli=lambda **k: audio,
-            resolve_whisper_model=lambda **k: audio,
+            resolve_whisper_model=lambda **k: model_fixture,
             transcribe_audio=lambda **k: [
                 {
                     "text": TEXT,
@@ -130,7 +134,12 @@ def run(output):
             create_response=unavailable,
         ),
     )
-    settings = RuntimeSettings({"PIPELINE_FOLDER_CLASSIFICATION_ENABLED": "false"})
+    settings = RuntimeSettings(
+        {
+            "PIPELINE_FOLDER_CLASSIFICATION_ENABLED": "false",
+            "WHISPER_MODEL_PATH": str(model_fixture),
+        }
+    )
     command = [
         "run",
         str(audio),
@@ -156,6 +165,9 @@ def run(output):
         raise RuntimeError("Expected one recording execution report")
     recording = reports[0].parent
     assert json.loads(reports[0].read_text())["status"] == "ok"
+    assert json.loads((recording / "transcript.json").read_text())["asr_model"] == str(
+        model_fixture
+    )
     assert (recording / "analysis.md").read_text().strip() == ANALYSIS.strip()
     assert " ".join((recording / "transcript_bereinigt.txt").read_text().split()) == TEXT
     assert list((output / "results").glob("delivery_*.zip"))
