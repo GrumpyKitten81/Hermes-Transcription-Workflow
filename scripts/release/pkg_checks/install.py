@@ -49,6 +49,11 @@ def check(distribution, work, scripts, mac_version=None):
         cwd=work,
         env=env,
     )
+    run(
+        [str(python), "-I", str(ROOT / "examples/offline-demo/run_demo.py"),
+         "--output-dir", str(work / "offline-demo")],
+        cwd=work, env=env,
+    )
     if mac_version:
         run(install + ["mlx-whisper==" + mac_version], cwd=work, env=env)
         run([str(python), "-I", "-c", "import mlx_whisper"], cwd=work, env=env)

@@ -78,7 +78,7 @@ def run_evaluations(
                             if key in run.results
                         }
                     )
-                    print(f"Auswertung: {identifier}", flush=True)
+                    print(f"Evaluation: {identifier}", flush=True)
                     result = evaluation.run(ctx, dependencies)
                     if not isinstance(result, EvaluationResult):
                         raise TypeError(f"Evaluation {identifier} must return EvaluationResult")

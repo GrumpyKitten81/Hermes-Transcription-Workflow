@@ -4,6 +4,16 @@ Hermes-Transcription-Workflow transcribes recordings, corrects transcripts and p
 structured results. The shared CLI runs on Windows, macOS and Linux. Termux provides
 verified upload and optional analysis; Hermes uses the same job management.
 
+Use it to keep transcripts, corrected text, structured reports and delivery artifacts
+in one inspectable workflow, and to let Hermes supervise long jobs without guessing
+success from log text. The architecture separates domain processing, orchestration and
+external ASR/LLM/storage adapters: [architecture overview](docs/architecture.md).
+
+Start here: [Core quickstart](docs/quickstarts/core.md) ·
+[Hermes quickstart](docs/quickstarts/hermes.md) ·
+[Termux upload quickstart](docs/quickstarts/termux.md) · [Support matrix](docs/support.md).
+The core guide includes a free offline fixture demo and a sample result manifest.
+
 Add evaluations through prompt configuration or Python modules and cascade them
 through named dependencies: [Extend evaluations](docs/evaluations.md).
 
@@ -64,6 +74,13 @@ respectively. Original recordings are preserved.
 - [Architecture](docs/architecture.md) · [Package verification](docs/release/package-verification.md)
 - [Hermes skill](integrations/hermes/audioanalysis-local/SKILL.md)
 - [Public language review and terminology](docs/language-review.md)
+
+## Contributing and support
+
+Use the bug/feature forms with redacted synthetic examples. See
+[Contributing](CONTRIBUTING.md), [Security](SECURITY.md),
+[Code of conduct](CODE_OF_CONDUCT.md) and [Changelog](CHANGELOG.md).
+`@GrumpyKitten81` maintains issue triage, security and releases on a best-effort basis.
 
 ## Development and release
 
