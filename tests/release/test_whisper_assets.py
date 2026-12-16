@@ -71,14 +71,15 @@ def test_checkout_installs_exact_commit_without_discarding_local_changes(tmp_pat
     subprocess.run(["git", "-C", str(origin), "add", "source.txt"], check=True)
     subprocess.run(
         ["git", "-C", str(origin), "-c", "user.name=Synthetic Test",
-         "-c", "user.email=test@example.invalid", "commit", "-m", "Synthetic source"],
+         "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
+         "commit", "-m", "Synthetic source"],
         check=True, capture_output=True,
     )
     revision = subprocess.check_output(
         ["git", "-C", str(origin), "rev-parse", "HEAD"], text=True
     ).strip()
     home = tmp_path / "installed"
-    source = {"url": str(origin), "revision": revision}
+    source = {"url": origin.as_posix(), "revision": revision}
     whisper_assets.checkout(home, source)
     assert subprocess.check_output(
         ["git", "-C", str(home), "rev-parse", "HEAD"], text=True

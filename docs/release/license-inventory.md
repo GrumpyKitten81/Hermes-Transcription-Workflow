@@ -62,7 +62,7 @@ repositories (e.g. scipy → BSD-3-Clause, detect-secrets → Apache-2.0, cuda-t
 
 ## Python dependencies
 
-Original inventory: 2026-12-03. Security refresh on 2026-12-16 updated certifi and pytest
+Original inventory: 2026-12-03. Security refresh on 2026-12-16 updated certifi, pytest, filelock and setuptools
 and added pytest's Pygments dependency (BSD-2-Clause per upstream package metadata).
 Other historical entries retain their original license-review status.
 
@@ -78,8 +78,8 @@ Other historical entries retain their original license-review status.
 | cuda-pathfinder | 1.8.3 | mac | Apache-2.0 |
 | cuda-toolkit | 13.0.3 | mac | unresolved (review PyPI text) |
 | detect-secrets | 1.5.0 | dev | unresolved (review PyPI text) |
-| exceptiongroup | 1.3.1 | dev,mac | unresolved (review PyPI text) |
-| filelock | 4.0.12 | mac | MIT |
+| exceptiongroup | 1.3.1 | dev | unresolved (review PyPI text) |
+| filelock | 4.6.1 | mac | MIT |
 | fsspec | 2026.9.0 | mac | BSD-3-Clause |
 | h11 | 0.16.0 | mac | MIT |
 | hf-xet | 1.6.0 | mac | Apache-2.0 |
@@ -113,8 +113,8 @@ Other historical entries retain their original license-review status.
 | packaging | 26.2 | dev,mac | Apache-2.0 OR BSD-2-Clause |
 | pathspec | 1.1.1 | dev | unresolved (review PyPI text) |
 | pluggy | 1.6.0 | dev | MIT |
-| pytest | 9.2.0 | dev | MIT |
 | pygments | 2.21.0 | dev | BSD-2-Clause |
+| pytest | 9.2.0 | dev | MIT |
 | python-dotenv | 1.2.2 | main | BSD-3-Clause |
 | pyyaml | 6.0.3 | dev,mac | MIT |
 | regex | 2026.9.29 | mac | Apache-2.0 AND CNRI-Python |
@@ -122,15 +122,14 @@ Other historical entries retain their original license-review status.
 | ruff | 0.6.9 | dev | MIT |
 | scipy | 1.15.3 | mac | unresolved (review PyPI text) |
 | scipy | 1.18.1 | mac | unresolved (review PyPI text) |
-| setuptools | 84.0.0 | mac | MIT |
+| setuptools | 84.2.1 | mac | MIT |
 | sympy | 1.14.0 | mac | BSD |
 | tiktoken | 0.14.0 | mac | Mit (PyPI text) |
-| tomli | 2.4.1 | dev,mac | MIT |
-| torch | 2.14.1 | mac | Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause  |
+| tomli | 2.4.1 | dev | MIT |
+| torch | 2.14.1 | mac | Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause |
 | tqdm | 4.70.1 | mac | MPL-2.0 AND MIT |
 | triton | 3.8.0 | mac | MIT |
 | truststore | 0.10.4 | mac | MIT |
-| typing-extensions | 4.15.0 | dev,mac | PSF-2.0 |
 | typing-extensions | 4.16.0 | dev,mac | PSF-2.0 |
 | urllib3 | 2.8.0 | dev,mac | MIT |
 | watchdog | 4.0.2 | main | Apache-2.0 |

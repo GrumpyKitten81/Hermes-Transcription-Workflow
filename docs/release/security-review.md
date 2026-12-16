@@ -37,7 +37,15 @@ An advisory audit of the actual base/development verification environment identi
 | pytest 7.4.4 | CVE-2025-71176: unsafe temporary-directory handling | Development requirement raised to at least 9.0.3; lock resolves 9.2.0. |
 | pip 26.1.2 in the local test environment | CVE-2026-13346: malicious-index URL handling | Local verification pip updated to 26.3.1; CI, package verification and installation examples upgrade pip to at least 26.2. |
 
-A second pip-audit run reported no known vulnerabilities in that environment. The local
+A second pip-audit run reported no known vulnerabilities in that environment.
+After GitHub dependency-graph activation, Dependabot additionally identified local-file
+attacks in optional `filelock` and a legacy-install path issue in `setuptools`. The
+optional lock was updated to filelock 4.6.1 and setuptools 84.2.1. Patched filelock
+requires Python 3.11, so only the optional MLX stack now requires Python 3.11 or later;
+the base CLI continues to support Python 3.10. An explicit filelock security floor
+prevents solving the optional stack back to affected versions. A final advisory-only
+scan of all 64 distinct locked package/version pairs, including optional and alternate
+Python branches, reported no known vulnerabilities and no skipped packages. The local
 `audioanalysis` distribution is not on PyPI and is reviewed as source, not claimed as an
 audited third-party package. Optional MLX/model-provider dependency stacks were not
 installed or audited on target hardware; their integrations remain experimental.

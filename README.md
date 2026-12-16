@@ -29,7 +29,7 @@ Transcription requires FFmpeg and ffprobe. Local processing uses whisper.cpp and
 OpenAI-compatible LLM service such as LM Studio. The setup scripts under `scripts/mac`,
 `scripts/win`, `scripts/ubuntu` and `scripts/termux` install external tools; processing
 does not install dependencies. mlx-whisper is an additional ASR option for Apple
-Silicon (`poetry install --with mac` in the checkout or `pip install mlx-whisper`
+Silicon with Python 3.11 or later (`poetry install --with mac` in the checkout or `pip install mlx-whisper`
 in the installed environment).
 
 ## Examples

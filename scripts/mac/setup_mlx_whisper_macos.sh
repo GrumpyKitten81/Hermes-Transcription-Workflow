@@ -24,6 +24,8 @@ fi
 
 export POETRY_VIRTUALENVS_PATH="${POETRY_VIRTUALENVS_PATH:-${PROJECT_ROOT}/.poetry-venvs}"
 
+poetry run python -c 'import sys; sys.exit("Optional MLX setup requires Python 3.11 or later" if sys.version_info < (3, 11) else 0)'
+
 echo "Installing Hermes-Transcription-Workflow with macOS mlx-whisper dependencies..."
 poetry install --only main --with mac --no-interaction
 
