@@ -30,7 +30,7 @@ filelock = { version = ">=4.3,<5", python = ">=3.11", markers = "sys_platform ==
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.3"
-ruff = "^0.6.9"
+ruff = "^0.17.8"
 mypy = "^1.11.2"
 detect-secrets = "1.5.0"
 
