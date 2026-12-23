@@ -26,7 +26,7 @@ optional = true
 [tool.poetry.group.mac.dependencies]
 mlx-whisper = { version = "^0.4.3", python = ">=3.11", markers = "sys_platform == 'darwin'" }
 # Security floor for the optional model-download stack; core still supports Python 3.10.
-filelock = { version = ">=4.3,<5", python = ">=3.11", markers = "sys_platform == 'darwin'" }
+filelock = { version = ">=4.7.0,<5", python = ">=3.11", markers = "sys_platform == 'darwin'" }
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.3"
